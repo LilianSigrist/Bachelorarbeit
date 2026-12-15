@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.6";
+const STUDIEN_VERSION = "0.7";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -459,7 +459,7 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
   window.datenHerunterladen = () => jsPsych.data.get().localSave("csv", `test_${teilnahmeId}.csv`);
   timeline.push({
     type: jsPsychHtmlKeyboardResponse,
-    stimulus: () => TEXTE.abschluss() + (TESTMODUS
+    stimulus: () => TEXTE.abschluss(teilnahmeId) + (TESTMODUS
       ? `<p class="testbox">TESTMODUS: Die Daten wurden nicht online gespeichert.<br>
          <button class="jspsych-btn" onclick="datenHerunterladen()">Testdaten als CSV herunterladen</button></p>`
       : ""),

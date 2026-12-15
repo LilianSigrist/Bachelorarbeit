@@ -15,9 +15,14 @@ const CONFIG = {
   // ---------------------------------------------------------------
   DATAPIPE_ID: "",
 
-  // Link zum separaten Formular für die Verlosung
-  // (darf NICHT mit den Studiendaten verknüpft sein, siehe Ethikantrag 3.1).
-  VERLOSUNG_URL: "",
+  // Externes Formular (Qualtrics, DeSciL) für Verlosung und VP-Stunden
+  VERLOSUNG_URL: "https://descil.eu.qualtrics.com/jfe/form/SV_40jWAXpxU835QXk",
+
+  // Teilnahme-ID an das Formular übergeben (?r=<teilnahme_id>)?
+  //   false = Formular ist NICHT mit den Studiendaten verknüpfbar (Stand Ethikantrag)
+  //   true  = Formular erhält die ID; Studieninformation erwähnt die Verknüpfung
+  //           automatisch. Vorher Ethikantrag 3.2 anpassen!
+  VERLOSUNG_ID_MITGEBEN: false,
 
   // Ungefähre Dauer in Minuten (wird in der Studieninformation angezeigt)
   DAUER_MIN: "[[xx]]",

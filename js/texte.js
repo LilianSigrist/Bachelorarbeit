@@ -21,7 +21,8 @@ TEXTE.willkommen = () => `
   Insgesamt dauert das etwa ${CONFIG.DAUER_MIN} Minuten. Bitte nimm an einem Computer und an einem ruhigen Ort teil.</p>
   <p>Mit deiner Teilnahme hilfst du mir bei meiner Bachelorarbeit und unterstützt den wissenschaftlichen
   Erkenntnisgewinn!</p>
-  <p>Als Dankeschön verlosen wir unter allen, die die Studie vollständig abschliessen, ${CONFIG.VERLOSUNG_TEXT}.</p>
+  <p>Als Dankeschön verlosen wir unter allen, die die Studie vollständig abschliessen, ${CONFIG.VERLOSUNG_TEXT}.
+  Studierende der ZHAW können stattdessen Versuchspersonenstunden erhalten.</p>
   <p>Viele Grüsse<br>Lilian</p>
 </div>`;
 
@@ -72,6 +73,8 @@ TEXTE.einverstaendnis = () => `
   und erfolgt über ein separates Formular, in dem Sie Ihre E-Mail-Adresse angeben. Voraussetzung ist, dass Sie die
   Studie vollständig abschliessen. Die Ziehung erfolgt nach Ende der Datenerhebung am ${CONFIG.ZIEHUNG_BIS};
   die Gewinner:innen werden per E-Mail benachrichtigt.</p>
+  <p>Studierende der ZHAW können statt an der Verlosung teilzunehmen Versuchspersonenstunden erhalten. Dafür geben
+  Sie im selben Formular Ihre E-Mail-Adresse und Ihre Matrikelnummer an.</p>
 
   <h3>Welche Daten werden erhoben und wie werden sie verwendet?</h3>
   <p><strong>Studiendaten:</strong> Wir erheben anonym Ihr Alter, Ihr Geschlecht, Ihr Wohnland, Ihre
@@ -84,10 +87,17 @@ TEXTE.einverstaendnis = () => `
   <p>Die Ergebnisse werden in einer Bachelorarbeit und gegebenenfalls in einer wissenschaftlichen Fachzeitschrift
   veröffentlicht. Die anonymen Daten können zudem in einer Forschungsdatenbank zur Weiterverwendung
   veröffentlicht werden. Daten und Resultate werden nicht exklusiv mit Dritten geteilt.</p>
-  <p><strong>E-Mail-Adresse (freiwillig):</strong> Für die Verlosung geben Sie Ihre E-Mail-Adresse in einem
-  separaten Formular an. Es ist technisch von der Studie getrennt, sodass Ihre Adresse nicht mit Ihren Studiendaten
-  verknüpft werden kann. Wir verwenden sie ausschliesslich, um die Gewinner:innen zu kontaktieren, geben sie nicht
-  weiter und löschen alle Adressen, sobald die Gewinner:innen ermittelt sind. Zugriff hat nur die Kontaktperson.</p>
+  <p><strong>E-Mail-Adresse und Matrikelnummer (freiwillig):</strong> Für die Verlosung bzw. die
+  Versuchspersonenstunden geben Sie diese Angaben in einem separaten Formular an.
+  ${CONFIG.VERLOSUNG_ID_MITGEBEN
+    ? `Damit wir Ihre vollständige Teilnahme bestätigen können, übermittelt die Studie dem Formular Ihre zufällige
+       Teilnahme-ID. Ihre Angaben im Formular lassen sich dadurch technisch mit Ihren Studiendaten verbinden. Wir nutzen
+       die ID ausschliesslich, um die Teilnahme zu prüfen, und verknüpfen die Angaben nicht für die Auswertung.`
+    : `Es ist technisch von der Studie getrennt, sodass Ihre Angaben nicht mit Ihren Studiendaten verknüpft werden
+       können.`}
+  Wir verwenden die Angaben ausschliesslich für die Verlosung und die Vergabe der Versuchspersonenstunden, geben sie
+  nicht weiter und löschen sie, sobald die Gewinner:innen ermittelt und die Stunden vergeben sind. Zugriff hat nur die
+  Kontaktperson.</p>
 
   <h3>Einverständniserklärung</h3>
   <p>Mit dem Aktivieren des Kontrollkästchens und dem Klick auf «Weiter» bestätigen Sie:</p>
@@ -287,10 +297,17 @@ TEXTE.wortpool = [
   "Wolf", "Blatt", "Kerze", "Löffel", "Gabel", "Tasche", "Vogel", "Kiste", "Lampe", "Birne",
 ];
 
+/** Link zum externen Formular, auf Wunsch mit Teilnahme-ID (?r=…). */
+function formularLink(teilnahmeId) {
+  if (!CONFIG.VERLOSUNG_ID_MITGEBEN || !teilnahmeId) return CONFIG.VERLOSUNG_URL;
+  const trenner = CONFIG.VERLOSUNG_URL.includes("?") ? "&" : "?";
+  return `${CONFIG.VERLOSUNG_URL}${trenner}r=${encodeURIComponent(teilnahmeId)}`;
+}
+
 /* ---------------------------------------------------------------------
    Abschlussseite (Ethikantrag 3.1)
    --------------------------------------------------------------------- */
-TEXTE.abschluss = () => `
+TEXTE.abschluss = (teilnahmeId) => `
 <div class="textseite">
   <h2>Vielen Dank für Ihre Teilnahme!</h2>
   <p>Ihre Antworten wurden gespeichert.</p>
@@ -299,9 +316,10 @@ TEXTE.abschluss = () => `
   die den Text unterstützen. Die Anleitungen, die Sie gelesen haben, unterschieden sich in diesen Merkmalen.</p>
   <p>Bei Fragen erreichen Sie uns unter ${CONFIG.KONTAKT_EMAIL}.</p>
   ${CONFIG.VERLOSUNG_URL
-    ? `<p><strong>Verlosung:</strong> Wenn Sie an der Verlosung von ${CONFIG.VERLOSUNG_TEXT} teilnehmen möchten,
-       öffnen Sie bitte das separate Formular. Es ist nicht mit Ihren Antworten verknüpft.</p>
-       <p><a class="jspsych-btn" href="${CONFIG.VERLOSUNG_URL}" target="_blank" rel="noopener">Zum Formular für die Verlosung</a></p>`
+    ? `<p><strong>Verlosung und Versuchspersonenstunden:</strong> Wenn Sie an der Verlosung von
+       ${CONFIG.VERLOSUNG_TEXT} teilnehmen oder als ZHAW-Studierende Versuchspersonenstunden erhalten möchten,
+       öffnen Sie bitte das Formular.${CONFIG.VERLOSUNG_ID_MITGEBEN ? "" : " Es ist nicht mit Ihren Antworten verknüpft."}</p>
+       <p><a class="jspsych-btn" href="${formularLink(teilnahmeId)}" target="_blank" rel="noopener">Zum Formular (Verlosung / VP-Stunden)</a></p>`
     : `<p class="hinweis">[[Link zum Verlosungsformular in config.js bei VERLOSUNG_URL eintragen.]]</p>`}
   <p>Sie können dieses Fenster jetzt schliessen.</p>
 </div>`;
