@@ -35,6 +35,15 @@ for (const f of ["kohaerenz", "beispiel", "bild"]) {
   Object.values(CONFIG.YOUDEN).flat().forEach((b) => { const v = CONFIG.BEDINGUNGEN[b][f]; z[v] = (z[v] || 0) + 1; });
   pruefe(Object.values(z).every((n) => n === 12), `${f} nicht 50:50 (${JSON.stringify(z)})`);
 }
+// Bilddateien vorhanden und Merkmale stimmen
+for (const sp of CONFIG.SPIELE) for (let bed = 1; bed <= 8; bed++) {
+  const seiten = ctx.ANLEITUNGEN[sp].versionen[bed];
+  pruefe(seiten.length === 3 && seiten.every((f) => fs.existsSync(path.join(__dirname, "..", f))), `Bilder fehlen: Spiel ${sp}, Bedingung ${bed}`);
+  const b = CONFIG.BEDINGUNGEN[bed], code = seiten[0].match(/VTI(\d)_K(\d)_B(\d)/);
+  pruefe(+code[1] === (b.bild === "mit" ? 1 : 0) && +code[2] === (b.kohaerenz === "kohärent" ? 1 : 0) && +code[3] === (b.beispiel === "mit" ? 1 : 0), `Falsche Version für Bedingung ${bed}`);
+  const antragCodes = { 1: "100", 2: "010", 3: "001", 4: "110", 5: "101", 6: "011", 7: "111", 8: "000" };
+  pruefe(antragCodes[CONFIG.NR_ETHIKANTRAG[bed]] === code.slice(1).join(""), `Antragsnummer falsch für Bedingung ${bed}`);
+}
 pruefe(CONFIG.SPIELE.length === 3 && CONFIG.SPIELE.every((s) => ctx.ANLEITUNGEN[s]), "SPIELE ungültig");
 
 // Ablauf durchspielen mit Ersatz-jsPsych

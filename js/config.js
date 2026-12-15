@@ -60,6 +60,10 @@ const CONFIG = {
     8: { kohaerenz: "nicht kohärent", beispiel: "ohne", bild: "ohne" },
   },
 
+  // Nummer derselben Kombination in der Tabelle des Ethikantrags (2.2.2) und in
+  // den Dateinamen der PDFs (1_…_VTI1_K0_B0 usw.); wird in den Daten mitgespeichert.
+  NR_ETHIKANTRAG: { 1: 7, 2: 2, 3: 3, 4: 1, 5: 6, 6: 4, 7: 5, 8: 8 },
+
   // Youden Square: Gruppe -> Bedingung bei Spiel 1, Spiel 2, Spiel 3
   YOUDEN: {
     1: [1, 2, 4],

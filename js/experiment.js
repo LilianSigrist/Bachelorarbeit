@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.7";
+const STUDIEN_VERSION = "0.8";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -179,6 +179,8 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
       spiel: spielNr,
       spiel_titel: ANLEITUNGEN[spielNr].titel,
       bedingung: bedingung,
+      bedingung_antrag: CONFIG.NR_ETHIKANTRAG[bedingung],
+      version: merkmalCode(bedingung),
       kohaerenz: b.kohaerenz,
       beispiel: b.beispiel,
       bild: b.bild,

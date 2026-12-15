@@ -1,35 +1,39 @@
 /* =====================================================================
    SPIELANLEITUNGEN
    Für jedes Spiel gibt es 8 Versionen (Bedingungen 1–8, siehe config.js).
-   Pro Version trägst du die Bilddateien der Seiten ein, in der richtigen
-   Reihenfolge. Die Bilder liegen im Ordner anleitungen/<Nummer>/.
-
-   Beispiel:
-     1: ["anleitungen/01/B1_seite1.png", "anleitungen/01/B1_seite2.png", "anleitungen/01/B1_seite3.png"],
-
-   Solange eine Liste leer ist ([]), wird ein Platzhalter angezeigt.
+   Die Bilder liegen im Ordner anleitungen/<Nummer>/ (siehe unten).
+   Spiele mit leer() zeigen einen Platzhalter.
    ===================================================================== */
 
 const leer = () => ({ 1: [], 2: [], 3: [], 4: [], 5: [], 6: [], 7: [], 8: [] });
 
-// PROVISORISCH: Es gibt erst eine Version pro Spiel. Sie wird für alle 8 Bedingungen
-// verwendet, bis die 8 Varianten fertig sind.
-const provisorisch = (nr) => {
-  const seiten = [1, 2, 3].map((s) => `anleitungen/${nr}/provisorisch_seite-${s}.jpg`);
-  return { 1: seiten, 2: seiten, 3: seiten, 4: seiten, 5: seiten, 6: seiten, 7: seiten, 8: seiten };
+// Die Bilder heissen nach den Merkmalen der Version, wie die PDFs:
+//   anleitungen/<Nr>/VTI<0|1>_K<0|1>_B<0|1>_seite-<1..3>.jpg
+//   VTI = Icons (Visual-Text-Integration), K = Kohärenz, B = Beispiele
+// Die Zuordnung zu den Bedingungen 1–8 aus config.js passiert automatisch.
+const merkmalCode = (bed) => {
+  const b = CONFIG.BEDINGUNGEN[bed];
+  return `VTI${b.bild === "mit" ? 1 : 0}_K${b.kohaerenz === "kohärent" ? 1 : 0}_B${b.beispiel === "mit" ? 1 : 0}`;
+};
+const nachMerkmalen = (nr, seitenzahl = 3) => {
+  const v = {};
+  for (let bed = 1; bed <= 8; bed++) {
+    v[bed] = Array.from({ length: seitenzahl }, (_, i) => `anleitungen/${nr}/${merkmalCode(bed)}_seite-${i + 1}.jpg`);
+  }
+  return v;
 };
 
 const ANLEITUNGEN = {
   "01": { titel: "Glimmerhain",             versionen: leer() },
-  "11": { titel: "Kräuterhof",              versionen: provisorisch("11") },
+  "11": { titel: "Kräuterhof",              versionen: nachMerkmalen("11") },
   "12": { titel: "Gleisfieber",             versionen: leer() },
   "13": { titel: "Olymp-Aufstieg",          versionen: leer() },
   "14": { titel: "Dampfwerk",               versionen: leer() },
   "15": { titel: "Silberpfeil",             versionen: leer() },
   "16": { titel: "Kunsthandel",             versionen: leer() },
-  "17": { titel: "Kommissar Nebelschleier", versionen: provisorisch("17") },
+  "17": { titel: "Kommissar Nebelschleier", versionen: nachMerkmalen("17") },
   "18": { titel: "Nebelhaus",               versionen: leer() },
-  "19": { titel: "Karawanenbasar",          versionen: provisorisch("19") },
+  "19": { titel: "Karawanenbasar",          versionen: nachMerkmalen("19") },
 };
 
 /* ---------------------------------------------------------------------
