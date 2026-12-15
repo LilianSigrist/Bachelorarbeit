@@ -15,7 +15,7 @@ const CONFIG = {
   // ---------------------------------------------------------------
   DATAPIPE_ID: "",
 
-  // Externes Formular (Qualtrics, DeSciL) für Verlosung und VP-Stunden
+  // Externes Formular (Qualtrics, DeSciL) für Verlosung und VPN-Stunden
   VERLOSUNG_URL: "https://descil.eu.qualtrics.com/jfe/form/SV_40jWAXpxU835QXk",
 
   // Teilnahme-ID an das Formular übergeben (?r=<teilnahme_id>)?

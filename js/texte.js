@@ -22,7 +22,7 @@ TEXTE.willkommen = () => `
   <p>Mit deiner Teilnahme hilfst du mir bei meiner Bachelorarbeit und unterstützt den wissenschaftlichen
   Erkenntnisgewinn!</p>
   <p>Als Dankeschön verlosen wir unter allen, die die Studie vollständig abschliessen, ${CONFIG.VERLOSUNG_TEXT}.
-  Studierende der ZHAW können zusätzlich Versuchspersonenstunden (VP-Stunden) erhalten.</p>
+  Studierende der ZHAW können zusätzlich Versuchspersonenstunden (VPN-Stunden) erhalten.</p>
   <p>Viele Grüsse<br>Lilian</p>
 </div>`;
 
@@ -316,9 +316,9 @@ TEXTE.abschluss = (teilnahmeId) => `
   die den Text unterstützen. Die Anleitungen, die Sie gelesen haben, unterschieden sich in diesen Merkmalen.</p>
   <p>Bei Fragen erreichen Sie uns unter ${CONFIG.KONTAKT_EMAIL}.</p>
   ${CONFIG.VERLOSUNG_URL
-    ? `<p><strong>Verlosung & VP-Stunden:</strong> Hier können Sie an der Verlosung von ${CONFIG.VERLOSUNG_TEXT}
+    ? `<p><strong>Verlosung & VPN-Stunden:</strong> Hier können Sie an der Verlosung von ${CONFIG.VERLOSUNG_TEXT}
        teilnehmen und als ZHAW-Studierende Versuchspersonenstunden erhalten, auch beides zusammen.${CONFIG.VERLOSUNG_ID_MITGEBEN ? "" : " Ihre Angaben dort sind nicht mit Ihren Antworten verknüpft."}</p>
-       <p><a class="jspsych-btn" href="${formularLink(teilnahmeId)}" target="_blank" rel="noopener">Zur Verlosung & zu den VP-Stunden</a></p>`
+       <p><a class="jspsych-btn" href="${formularLink(teilnahmeId)}" target="_blank" rel="noopener">Zur Verlosung & zu den VPN-Stunden</a></p>`
     : `<p class="hinweis">[[Link zum Verlosungsformular in config.js bei VERLOSUNG_URL eintragen.]]</p>`}
   <p>Sie können dieses Fenster jetzt schliessen.</p>
 </div>`;
