@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.17";
+const STUDIEN_VERSION = "0.18";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -361,7 +361,8 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
         <p>Danach tippen Sie alle Wörter in dieser Reihenfolge in ein Feld ein, <strong>getrennt durch einen
         Leerschlag</strong>. Wenn Sie ein Wort nicht mehr wissen, schreiben Sie an seiner Stelle ein <strong>x</strong>,
         damit die übrigen Wörter an der richtigen Stelle bleiben.</p>
-        <p>Die Listen sind unterschiedlich lang. Zuerst folgen zwei Übungsdurchgänge.</p>
+        <p>Die Listen sind unterschiedlich lang: Jede Liste besteht aus <strong>4 bis 8 Wörtern</strong>, in gemischter
+        Reihenfolge. Zuerst folgen zwei kurze Übungsdurchgänge.</p>
       </div>`,
     choices: ["Übung starten"],
     data: { aufgabe: "wordspan_intro" },
