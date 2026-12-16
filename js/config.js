@@ -25,7 +25,7 @@ const CONFIG = {
   VERLOSUNG_ID_MITGEBEN: false,
 
   // Ungefähre Dauer in Minuten (wird in der Studieninformation angezeigt)
-  DAUER_MIN: "[[xx]]",
+  DAUER_MIN: "45–60",
 
   // Erhebungszeitraum, Kontakte (erscheinen auf der Startseite)
   ZEITRAUM: "16.01.2027 – 28.02.2027",
