@@ -256,6 +256,8 @@ TEXTE.kommentar = `
    Ablauf nach Testbeschreibung (Lüdtke et al., 2019; SLS-Berlin.pdf der FU Berlin).
    [[Die Originalinstruktion ist nicht veröffentlicht; Text bei Erhalt des Tests abgleichen.]]
    --------------------------------------------------------------------- */
+TEXTE.sls_referenz = `<p class="referenz">Leseaufgabe: SLS-Berlin. Lüdtke, J., Froehlich, E., Jacobs, A. M., &amp; Hutzler, F. (2019). The SLS-Berlin: Validation of a German computer-based screening test to measure reading proficiency in early and late adulthood. <em>Frontiers in Psychology, 10</em>, 1682. https://doi.org/10.3389/fpsyg.2019.01682</p>`;
+
 TEXTE.sls_tasten = () => `<p class="sls-tasten">
   <span class="taste rot">${CONFIG.SLS.TASTE_FALSCH.toUpperCase()}</span> = falsch
   &nbsp;&nbsp;&nbsp;&nbsp;
@@ -321,4 +323,5 @@ TEXTE.abschluss = (teilnahmeId) => `
        <p><a class="jspsych-btn" href="${formularLink(teilnahmeId)}" target="_blank" rel="noopener">Zur Verlosung & zu den VPN-Stunden</a></p>`
     : `<p class="hinweis">[[Link zum Verlosungsformular in config.js bei VERLOSUNG_URL eintragen.]]</p>`}
   <p>Sie können dieses Fenster jetzt schliessen.</p>
+  ${TEXTE.sls_referenz}
 </div>`;

@@ -23,6 +23,14 @@ Jede Person liest alle drei Spiele, jedes in einer anderen Bedingung. Zuteilung 
 
 Die Bilder der Anleitungen heissen nach ihren Merkmalen (`anleitungen/<Nr>/VTI1_K0_B1_seite-1.jpg`) und werden den Bedingungen automatisch zugeordnet. In den Daten stehen `bedingung` (Nummer im Youden Square), `bedingung_antrag` (Nummer im Ethikantrag) und `version` (Merkmalscode).
 
+## SLS-Berlin: Referenz
+
+Bei der Verwendung des Tests ist laut Manual immer folgende Referenz anzugeben (steht auch auf der Abschlussseite der Studie):
+
+Lüdtke, J., Froehlich, E., Jacobs, A. M., & Hutzler, F. (2019). The SLS-Berlin: Validation of a German
+computer-based screening test to measure reading proficiency in early and late adulthood. *Frontiers in Psychology,
+10*, 1682. https://doi.org/10.3389/fpsyg.2019.01682
+
 ## SLS-Berlin: Originalsätze
 
 Die Sätze des SLS-Berlin werden von den Autorinnen passwortgeschützt abgegeben (jana.luedtke@fu-berlin.de) und

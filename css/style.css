@@ -67,3 +67,6 @@ body {
 
 /* Deaktivierter Button (Mindestlesezeit) */
 .jspsych-btn:disabled { background: #eee; color: #aaa; border-color: #ccc; cursor: not-allowed; }
+
+/* Quellenangabe */
+.referenz { font-size: 0.75em; color: #777; margin-top: 3em; line-height: 1.4; }

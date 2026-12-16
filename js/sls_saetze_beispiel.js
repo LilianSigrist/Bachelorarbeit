@@ -7,6 +7,11 @@
    müssen sie durch die Originalsätze ersetzt werden. In den Daten erkennt man
    die Platzhalter an sls_quelle = "beispiel".
 
+   Referenz: Lüdtke, J., Froehlich, E., Jacobs, A. M., & Hutzler, F. (2019). The SLS-Berlin:
+   Validation of a German computer-based screening test to measure reading proficiency
+   in early and late adulthood. Frontiers in Psychology, 10, 1682.
+   https://doi.org/10.3389/fpsyg.2019.01682
+
    Die Originalsätze stammen von Lüdtke et al. (2019) und werden von den
    Autorinnen passwortgeschützt abgegeben (Kontakt: jana.luedtke@fu-berlin.de).
    Sie gehören deshalb NICHT in dieses öffentliche Repository.
