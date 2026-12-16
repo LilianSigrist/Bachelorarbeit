@@ -23,7 +23,7 @@ TEXTE.willkommen = () => `
   Erkenntnisgewinn!</p>
   <p>Als Dankeschön verlosen wir unter allen, die die Studie vollständig abschliessen, ${CONFIG.VERLOSUNG_TEXT}.
   Studierende der ZHAW können zusätzlich Versuchspersonenstunden (VPN-Stunden) erhalten.</p>
-  <p>Viele Grüsse<br>Lilian</p>
+  <p>Liebe Grüsse<br>Lilian</p>
 </div>`;
 
 /* ---------------------------------------------------------------------
