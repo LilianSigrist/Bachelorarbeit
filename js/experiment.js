@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.11";
+const STUDIEN_VERSION = "0.12";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -272,19 +272,13 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
   });
   const slsSatz = (s, k, uebung) => ({
     type: jsPsychHtmlKeyboardResponse,
-    stimulus: `<p class="sls-satz">${s.satz}</p><p id="sls-hinweis" class="sls-hinweis"></p>${TEXTE.sls_tasten()}`,
+    stimulus: `<p class="sls-satz">${s.satz}</p>${TEXTE.sls_tasten()}`,
     choices: slsTasten,
+    // Übung: nach 7 s ohne Antwort «Bitte schneller antworten!» und nächster Satz (wie im Original)
+    trial_duration: uebung ? sls.HINWEIS_MS : null,
     data: { aufgabe: uebung ? "sls_uebung" : "sls", item: k + 1, korrekt_loesung: s.korrekt ? "richtig" : "falsch" },
-    on_load: uebung ? () => {
-      const timer = setTimeout(() => {
-        const h = document.getElementById("sls-hinweis");
-        if (h) h.textContent = "Bitte schneller antworten!";
-      }, sls.HINWEIS_MS);
-      slsHinweisTimer = timer;
-    } : undefined,
     on_finish: (d) => {
-      clearTimeout(slsHinweisTimer);
-      d.antwort = d.response === sls.TASTE_RICHTIG ? "richtig" : "falsch";
+      d.antwort = d.response === null ? null : (d.response === sls.TASTE_RICHTIG ? "richtig" : "falsch");
       d.richtig = d.antwort === d.korrekt_loesung;
       if (!uebung) {
         slsLesezeit += d.rt;
@@ -293,7 +287,6 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
       }
     },
   });
-  let slsHinweisTimer = null;
   let slsLesezeit = 0;
   let slsTestStart = null;
 
@@ -310,6 +303,7 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
       type: jsPsychHtmlKeyboardResponse,
       stimulus: () => {
         const r = jsPsych.data.get().filter({ aufgabe: "sls_uebung" }).last(1).values()[0];
+        if (r && r.antwort === null) return '<p class="sls-feedback schlecht">Bitte schneller antworten!</p>';
         return r && r.richtig
           ? '<p class="sls-feedback gut">Richtig!</p>'
           : `<p class="sls-feedback schlecht">Leider falsch. Dieser Satz ist ${s.korrekt ? "richtig" : "falsch"}.</p>`;
@@ -329,7 +323,11 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
   SLS.test.forEach((s, k) => {
     timeline.push({
       timeline: [slsFix("sls"), slsSatz(s, k, false)],
-      conditional_function: () => sls.VERSION !== "S" || performance.now() - slsTestStart < sls.MAX_DAUER_MIN * 60000,
+      conditional_function: () => {
+        if (sls.VERSION === "3MIN") return slsLesezeit < sls.SCORE_FENSTER_S * 1000;
+        if (sls.VERSION === "S") return performance.now() - slsTestStart < sls.MAX_DAUER_MIN * 60000;
+        return true; // «L»: alle Sätze
+      },
     });
   });
   timeline.push({
@@ -340,9 +338,10 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
         sls_score: t.filter((d) => d.im_score_fenster && d.richtig).length,
         sls_falsch_im_fenster: t.filter((d) => d.im_score_fenster && !d.richtig).length,
         sls_bearbeitet: t.length,
+        sls_items_3min: t.filter((d) => d.im_score_fenster).length,
       };
     },
-    data: { aufgabe: "sls_auswertung", sls_quelle: SLS.quelle, sls_version: sls.VERSION },
+    data: { aufgabe: "sls_auswertung", sls_quelle: SLS.quelle, sls_quelle_uebung: SLS.quelle_uebung || SLS.quelle, sls_version: sls.VERSION },
     on_finish: (d) => Object.assign(d, d.value),
   });
 
@@ -494,6 +493,10 @@ async function studieStarten() {
     plattform: AUF_JATOS ? "jatos" : (CONFIG.DATAPIPE_ID ? "datapipe" : "test"),
     studien_version: STUDIEN_VERSION,
   });
+
+  if (!TESTMODUS && SLS.quelle !== "original") {
+    console.error("ACHTUNG: SLS-Berlin läuft mit Platzhaltersätzen – js/sls_saetze.js fehlt auf dem Server!");
+  }
 
   if (TESTMODUS) {
     document.body.insertAdjacentHTML("afterbegin",

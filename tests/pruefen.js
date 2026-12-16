@@ -108,12 +108,13 @@ for (let g = 1; g <= 8; g++) {
   pruefe(daten[0].aufgabe === "willkommen" && daten.some((d) => d.aufgabe === "kommentar"), `Gruppe ${g}: Begrüssung/Kommentar`);
   const woerter = daten.filter((d) => d.aufgabe === "wordspan").flatMap((d) => d.liste.split(" "));
   pruefe(new Set(woerter).size === woerter.length && !woerter.includes(""), `Gruppe ${g}: Wörter doppelt/zu wenige`);
-  pruefe(daten.filter((d) => d.aufgabe === "sls").length === ctx.SLS.test.length, `Gruppe ${g}: SLS`);
+  pruefe(daten.filter((d) => d.aufgabe === "sls").length === 4, `Gruppe ${g}: SLS bricht nach 3 Min. ab`);
   pruefe(daten.filter((d) => d.aufgabe === "sls_uebung").length === ctx.SLS.uebung.length, `Gruppe ${g}: SLS-Übung`);
   const slsA = daten.find((d) => d.aufgabe === "sls_auswertung");
   // je 50 s Lesezeit: Sätze 1–3 im 3-Min-Fenster; davon «richtig» (Taste V) korrekt bei Satz 1 -> Score 1
   const erw = ctx.SLS.test.slice(0, 3).filter((x) => x.korrekt).length;
-  pruefe(ctx.SLS.uebung.length === 10 && ctx.SLS.test.length === 77 && slsA && slsA.sls_score === erw && slsA.sls_falsch_im_fenster === 3 - erw && slsA.sls_bearbeitet === 77, `Gruppe ${g}: SLS-Score ${JSON.stringify(slsA)}`);
+  // Version 3MIN, je 50 s: Sätze 1–4 bearbeitet (nach Satz 4 sind 200 s > 180 s erreicht), Sätze 1–3 im Fenster
+  pruefe(CONFIG.SLS.VERSION === "3MIN" && ctx.SLS.uebung.length === 10 && ctx.SLS.test.length === 77 && slsA && slsA.sls_score === erw && slsA.sls_falsch_im_fenster === 3 - erw && slsA.sls_bearbeitet === 4 && slsA.sls_items_3min === 3, `Gruppe ${g}: SLS-Score ${JSON.stringify(slsA)}`);
   pruefe(daten.filter((d) => d.aufgabe === "verstaendnisfragen").every((d) => d.vf_anzahl === 2 && d.vf_richtig === ({ '11': 1, '17': 1, '19': 0 })[d.spiel]), `Gruppe ${g}: VF`);
 }
 // Reihenfolge wird gemischt

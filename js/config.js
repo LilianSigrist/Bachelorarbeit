@@ -96,11 +96,13 @@ const CONFIG = {
     TASTE_FALSCH: "c",      // rot (Standard im Original)
     TASTE_RICHTIG: "v",     // grün (Standard im Original)
     FIXATION_MS: 1500,      // Fixationskreuz vor jedem Satz
-    HINWEIS_MS: 7000,       // Übung: «Bitte schneller antworten!» nach 7 s
+    HINWEIS_MS: 7000,       // Übung: nach 7 s «Bitte schneller antworten!» und nächster Satz
     FEEDBACK_MS: 1000,      // Übung: Dauer der Rückmeldung
     SCORE_FENSTER_S: 180,   // Score = richtige Antworten in 3 Min. reiner Lesezeit
-    VERSION: "L",           // «L» = alle 77 Sätze (wie in der Validierungsstudie, ca. 7–10 Min.)
-                            // «S» = Ende 10 Min. nach dem ersten Testsatz (wird nicht angekündigt)
+    VERSION: "3MIN",        // «3MIN» = Ende, sobald 3 Min. reine Lesezeit erreicht sind (der angefangene
+                            //          Satz wird noch beantwortet); Score identisch mit dem Original
+                            // «L» = alle 77 Sätze (Original, ca. 7–10 Min.)
+                            // «S» = Ende 10 Min. nach dem ersten Testsatz (Original-Option)
     MAX_DAUER_MIN: 10,      // nur für Version «S»
   },
 
