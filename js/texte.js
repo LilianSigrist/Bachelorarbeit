@@ -74,7 +74,7 @@ TEXTE.einverstaendnis = () => `
   Studie vollständig abschliessen. Die Ziehung erfolgt nach Ende der Datenerhebung am ${CONFIG.ZIEHUNG_BIS};
   die Gewinner:innen werden per E-Mail benachrichtigt.</p>
   <p>Studierende der ZHAW können zusätzlich zur Verlosung Versuchspersonenstunden erhalten. Dafür geben
-  Sie im selben Formular Ihre E-Mail-Adresse und Ihre Matrikelnummer an.</p>
+  Sie im selben Formular Ihre E-Mail-Adresse und Ihren Namen an.</p>
 
   <h3>Welche Daten werden erhoben und wie werden sie verwendet?</h3>
   <p><strong>Studiendaten:</strong> Wir erheben anonym Ihr Alter, Ihr Geschlecht, Ihr Wohnland, Ihre
@@ -87,8 +87,8 @@ TEXTE.einverstaendnis = () => `
   <p>Die Ergebnisse werden in einer Bachelorarbeit und gegebenenfalls in einer wissenschaftlichen Fachzeitschrift
   veröffentlicht. Die anonymen Daten können zudem in einer Forschungsdatenbank zur Weiterverwendung
   veröffentlicht werden. Daten und Resultate werden nicht exklusiv mit Dritten geteilt.</p>
-  <p><strong>E-Mail-Adresse und Matrikelnummer (freiwillig):</strong> Für die Verlosung bzw. die
-  Versuchspersonenstunden geben Sie diese Angaben in einem separaten Formular an.
+  <p><strong>E-Mail-Adresse und Name (freiwillig):</strong> Für die Verlosung geben Sie Ihre E-Mail-Adresse an,
+  für die Versuchspersonenstunden zusätzlich Ihren Namen. Diese Angaben machen Sie in einem separaten Formular.
   ${CONFIG.VERLOSUNG_ID_MITGEBEN
     ? `Damit wir Ihre vollständige Teilnahme bestätigen können, übermittelt die Studie dem Formular Ihre zufällige
        Teilnahme-ID. Ihre Angaben im Formular lassen sich dadurch technisch mit Ihren Studiendaten verbinden. Wir nutzen
