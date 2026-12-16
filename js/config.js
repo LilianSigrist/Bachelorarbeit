@@ -99,7 +99,9 @@ const CONFIG = {
     HINWEIS_MS: 7000,       // Übung: «Bitte schneller antworten!» nach 7 s
     FEEDBACK_MS: 1000,      // Übung: Dauer der Rückmeldung
     SCORE_FENSTER_S: 180,   // Score = richtige Antworten in 3 Min. reiner Lesezeit
-    MAX_DAUER_MIN: 10,      // Version «S»: Ende 10 Min. nach dem ersten Testsatz
+    VERSION: "L",           // «L» = alle 77 Sätze (wie in der Validierungsstudie, ca. 7–10 Min.)
+                            // «S» = Ende 10 Min. nach dem ersten Testsatz (wird nicht angekündigt)
+    MAX_DAUER_MIN: 10,      // nur für Version «S»
   },
 
   // ---------------------------------------------------------------

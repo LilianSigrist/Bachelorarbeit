@@ -44,7 +44,9 @@ body {
 .jspsych-survey-likert-opts li { font-size: 0.85em; }
 
 /* Leseaufgabe und Gedächtnisaufgabe */
-.sls-satz { font-size: 1.6em; margin: 1.5em 0; }
+/* Original (Studie 2, Online): Arial 20 pt, schwarz auf weiss, doppelter Zeilenabstand */
+.sls-satz { font-family: Arial, Helvetica, sans-serif; font-size: 20pt; line-height: 2; color: #000;
+  background: #fff; margin: 1.5em auto; padding: 0.3em 0.6em; max-width: 26em; }
 .sls-hinweis { color: #b26a00; font-weight: 600; min-height: 1.4em; }
 .sls-tasten { margin-top: 2.5em; color: #555; }
 .taste { display: inline-block; min-width: 1.8em; text-align: center; padding: 2px 8px; border-radius: 4px; color: #fff; font-weight: 700; }

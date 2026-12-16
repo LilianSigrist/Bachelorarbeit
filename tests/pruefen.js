@@ -112,7 +112,8 @@ for (let g = 1; g <= 8; g++) {
   pruefe(daten.filter((d) => d.aufgabe === "sls_uebung").length === ctx.SLS.uebung.length, `Gruppe ${g}: SLS-Übung`);
   const slsA = daten.find((d) => d.aufgabe === "sls_auswertung");
   // je 50 s Lesezeit: Sätze 1–3 im 3-Min-Fenster; davon «richtig» (Taste V) korrekt bei Satz 1 -> Score 1
-  pruefe(slsA && slsA.sls_score === 1 && slsA.sls_falsch_im_fenster === 2 && slsA.sls_bearbeitet === 6, `Gruppe ${g}: SLS-Score ${JSON.stringify(slsA)}`);
+  const erw = ctx.SLS.test.slice(0, 3).filter((x) => x.korrekt).length;
+  pruefe(ctx.SLS.uebung.length === 10 && ctx.SLS.test.length === 77 && slsA && slsA.sls_score === erw && slsA.sls_falsch_im_fenster === 3 - erw && slsA.sls_bearbeitet === 77, `Gruppe ${g}: SLS-Score ${JSON.stringify(slsA)}`);
   pruefe(daten.filter((d) => d.aufgabe === "verstaendnisfragen").every((d) => d.vf_anzahl === 2 && d.vf_richtig === ({ '11': 1, '17': 1, '19': 0 })[d.spiel]), `Gruppe ${g}: VF`);
 }
 // Reihenfolge wird gemischt

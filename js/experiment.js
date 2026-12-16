@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.10";
+const STUDIEN_VERSION = "0.11";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -329,7 +329,7 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
   SLS.test.forEach((s, k) => {
     timeline.push({
       timeline: [slsFix("sls"), slsSatz(s, k, false)],
-      conditional_function: () => performance.now() - slsTestStart < sls.MAX_DAUER_MIN * 60000,
+      conditional_function: () => sls.VERSION !== "S" || performance.now() - slsTestStart < sls.MAX_DAUER_MIN * 60000,
     });
   });
   timeline.push({
@@ -342,7 +342,7 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
         sls_bearbeitet: t.length,
       };
     },
-    data: { aufgabe: "sls_auswertung", sls_quelle: SLS.quelle },
+    data: { aufgabe: "sls_auswertung", sls_quelle: SLS.quelle, sls_version: sls.VERSION },
     on_finish: (d) => Object.assign(d, d.value),
   });
 
@@ -497,7 +497,7 @@ async function studieStarten() {
 
   if (TESTMODUS) {
     document.body.insertAdjacentHTML("afterbegin",
-      `<div class="testbanner">TESTMODUS · Gruppe ${gruppe} · Daten werden nicht gespeichert</div>`);
+      `<div class="testbanner">TESTMODUS · Gruppe ${gruppe} · Daten werden nicht gespeichert${SLS.quelle !== "original" ? " · SLS: Platzhaltersätze" : ""}</div>`);
   }
 
   jsPsych.run(ablaufErstellen(jsPsych, gruppe, teilnahmeId));

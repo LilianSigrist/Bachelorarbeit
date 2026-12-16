@@ -10,7 +10,7 @@ Aufbau und Texte folgen dem Ethikantrag. Offene Stellen sind mit `[[doppelten ec
 2. Studieninformation und Einverständnis (Ethikantrag A1.3)
 3. Angaben zur Person (Alter, Geschlecht, Wohnland, Muttersprache; unter 18 Jahren: Abbruch ohne Speicherung) und drei Fragen zur Brettspielaffinität
 4. Drei Spielanleitungen. Nach jeder: Verständlichkeit (10 Items, zufällige Reihenfolge), Cognitive Load Questionnaire (14 Items, Krieglstein et al., 2023), Verständnisfragen
-5. Lesefertigkeit (SLS-Berlin nach Testbeschreibung: 10 Übungssätze mit Rückmeldung, 77 Testsätze, Tasten C/V, Score = richtige Sätze in 3 Min. reiner Lesezeit)
+5. Lesefertigkeit (SLS-Berlin wie im Original: 10 Übungssätze mit Rückmeldung, 77 Testsätze, Tasten C/V, Arial 20 pt; Score = richtige Sätze in 3 Min. reiner Lesezeit; ca. 7–10 Min.)
 6. Arbeitsgedächtnis (Word Span Task: Übung, dann Listen mit 3–7 Wörtern; Abbruch, wenn beide Listen einer Länge falsch sind)
 6b. Offene Frage «Möchten Sie uns noch etwas mitteilen?» (freiwillig)
 7. Speichern der Daten, Abschlussseite mit Link zum separaten Verlosungsformular
