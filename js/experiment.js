@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.16";
+const STUDIEN_VERSION = "0.17";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -348,7 +348,9 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
 
   /* 6. Word Span Task nach Berkowitz et al. (2022): Fixation 1,5 s, Wörter je 1 s mit
      500 ms Pause, Listenlängen 4–8, 15 Durchgänge in fester Reihenfolge (js/wordspan_listen.js),
-     Wiedergabe Wort für Wort, Wertung = mittlerer Anteil korrekt (Position + Wort). */
+     Wertung = mittlerer Anteil korrekt (Position + Wort).
+     Abweichung vom Original: Wiedergabe in einem Feld, Wörter mit Leerschlag getrennt
+     (im Original Wort für Wort). */
   const ws = CONFIG.WORDSPAN;
 
   timeline.push({
@@ -356,9 +358,9 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
     stimulus: `<div class="textseite">
         <h2>Gedächtnisaufgabe</h2>
         <p>Sie sehen gleich nacheinander einzelne Wörter. Merken Sie sich die Wörter in der richtigen Reihenfolge.</p>
-        <p>Danach geben Sie die Wörter in dieser Reihenfolge ein, und zwar einzeln: zuerst das erste Wort, dann
-        das zweite und so weiter. Bestätigen Sie jedes Wort mit der Eingabetaste. Wenn Sie ein Wort nicht mehr
-        wissen, lassen Sie das Feld leer.</p>
+        <p>Danach tippen Sie alle Wörter in dieser Reihenfolge in ein Feld ein, <strong>getrennt durch einen
+        Leerschlag</strong>. Wenn Sie ein Wort nicht mehr wissen, schreiben Sie an seiner Stelle ein <strong>x</strong>,
+        damit die übrigen Wörter an der richtigen Stelle bleiben.</p>
         <p>Die Listen sind unterschiedlich lang. Zuerst folgen zwei Übungsdurchgänge.</p>
       </div>`,
     choices: ["Übung starten"],
@@ -383,29 +385,21 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
         trial_duration: ws.PAUSE_MS, data: { aufgabe: "wordspan_pause" },
       });
     });
-    // Wiedergabe: ein Wort pro Bildschirm
-    liste.forEach((wort, k) => {
-      t.push({
-        type: jsPsychSurveyHtmlForm,
-        html: `<p>Wort <strong>${k + 1}</strong> von ${liste.length}:</p>
-               <p><input type="text" name="wort" size="30" autocomplete="off" autocorrect="off"
-                  autocapitalize="off" spellcheck="false"></p>`,
-        autofocus: "wort",
-        button_label: "Weiter",
-        data: { aufgabe: "wordspan_eingabe", uebung: uebung, durchgang: nr, position: k + 1, soll: wort },
-      });
-    });
+    // Wiedergabe: alle Wörter in einem Feld, mit Leerschlag getrennt
     t.push({
-      type: jsPsychCallFunction,
-      func: () => {
-        const eingaben = jsPsych.data.get().filter({ aufgabe: "wordspan_eingabe", durchgang: nr, uebung: uebung })
-          .values().map((d) => (d.response.wort || "").trim());
-        const richtig = liste.filter((w, k) => normalisieren(w) === normalisieren(eingaben[k] || "")).length;
-        return { eingabe: eingaben.join(" "), richtig_in_position: richtig, anteil_richtig: richtig / liste.length };
-      },
+      type: jsPsychSurveyHtmlForm,
+      html: `<p>Bitte geben Sie die Wörter in der richtigen Reihenfolge ein, getrennt durch einen Leerschlag.<br>
+             <span class="hinweis">Wenn Sie ein Wort nicht mehr wissen, schreiben Sie an seiner Stelle ein x.</span></p>
+             <p><input type="text" name="antwort" size="60" autocomplete="off" autocorrect="off"
+                autocapitalize="off" spellcheck="false"></p>`,
+      autofocus: "antwort",
+      button_label: "Weiter",
       data: { aufgabe: "wordspan", uebung: uebung, durchgang: nr, listenlaenge: liste.length, liste: liste.join(" ") },
       on_finish: (d) => {
-        Object.assign(d, d.value);
+        const eingaben = (d.response.antwort || "").split(/[\s,;]+/).filter(Boolean);
+        d.eingabe = eingaben.join(" ");
+        d.richtig_in_position = liste.filter((w, k) => normalisieren(w) === normalisieren(eingaben[k] || "")).length;
+        d.anteil_richtig = d.richtig_in_position / liste.length;
         d.alles_richtig = d.richtig_in_position === liste.length;
       },
     });

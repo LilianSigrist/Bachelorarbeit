@@ -14,7 +14,7 @@
    - Fixationspunkt 1,5 s, jedes Wort 1 s, 500 ms Pause zwischen den Wörtern
    - Listenlängen 4–8, insgesamt 15 Durchgänge (3 pro Länge)
    - Reihenfolge der Listenlängen zufällig, aber für alle Personen gleich
-   - Wiedergabe: Wörter in der richtigen Reihenfolge einzeln eintippen
+   - Wiedergabe im Original: Wörter einzeln eintippen; HIER: alle in einem Feld, mit Leerschlag getrennt
    - Wertung: mittlerer Anteil korrekt wiedergegebener Wörter pro Durchgang (Conway et al., 2005)
    Das Wortmaterial des Originals ist nicht veröffentlicht. Die Wörter unten sind
    selbst gewählt (häufige, konkrete Nomen mit 1–3 Silben) und einmalig fest gemischt.

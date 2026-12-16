@@ -11,7 +11,7 @@ Aufbau und Texte folgen dem Ethikantrag. Offene Stellen sind mit `[[doppelten ec
 3. Angaben zur Person (Alter, Geschlecht, Wohnland, Muttersprache; unter 18 Jahren: Abbruch ohne Speicherung) und drei Fragen zur Brettspielaffinität
 4. Drei Spielanleitungen. Nach jeder: Verständlichkeit (10 Items, zufällige Reihenfolge), Cognitive Load Questionnaire (14 Items, Krieglstein et al., 2023), Verständnisfragen
 5. Lesefertigkeit (SLS-Berlin, Originalsätze: 10 Übungssätze mit Rückmeldung, 77 Testsätze, Tasten C/V, Arial 20 pt; Score = richtige Sätze in 3 Min. reiner Lesezeit; Ende nach 3 Min. reiner Lesezeit)
-6. Arbeitsgedächtnis (Word Span Task nach Berkowitz et al., 2022: 2 Übungen, dann 15 Listen mit 4–8 Wörtern in fester Reihenfolge; Wörter je 1 s, 500 ms Pause; Wiedergabe Wort für Wort; Score = mittlerer Anteil korrekt)
+6. Arbeitsgedächtnis (Word Span Task nach Berkowitz et al., 2022: 2 Übungen, dann 15 Listen mit 4–8 Wörtern in fester Reihenfolge; Wörter je 1 s, 500 ms Pause; Wiedergabe in einem Feld, Wörter mit Leerschlag getrennt (Abweichung: im Original Wort für Wort); Score = mittlerer Anteil korrekt)
 6b. Offene Frage «Möchten Sie uns noch etwas mitteilen?» (freiwillig)
 7. Speichern der Daten, Abschlussseite mit Link zum separaten Verlosungsformular
 
