@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.13";
+const STUDIEN_VERSION = "0.14";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -46,7 +46,8 @@ function zufallsId(laenge = 12) {
 }
 
 function normalisieren(wort) {
-  return wort.trim().toLowerCase().replace(/[.,;:!?"«»]/g, "");
+  return wort.trim().toLowerCase().replace(/[.,;:!?"«»]/g, "")
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss");
 }
 
 /** Bestimmt die Sequenzgruppe (1–8). */
@@ -345,20 +346,20 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
     on_finish: (d) => Object.assign(d, d.value),
   });
 
-  /* 6. Word Span Task */
+  /* 6. Word Span Task nach Berkowitz et al. (2022): Fixation 1,5 s, Wörter je 1 s mit
+     500 ms Pause, Listenlängen 4–8, 15 Durchgänge in fester Reihenfolge (js/wordspan_listen.js),
+     Wiedergabe Wort für Wort, Wertung = mittlerer Anteil korrekt (Position + Wort). */
   const ws = CONFIG.WORDSPAN;
-  const pool = mischen(TEXTE.wortpool);
-  let poolIndex = 0;
-  const naechsteListe = (n) => { const l = pool.slice(poolIndex, poolIndex + n); poolIndex += n; return l; };
 
   timeline.push({
     type: jsPsychHtmlButtonResponse,
     stimulus: `<div class="textseite">
         <h2>Gedächtnisaufgabe</h2>
         <p>Sie sehen gleich nacheinander einzelne Wörter. Merken Sie sich die Wörter in der richtigen Reihenfolge.</p>
-        <p>Danach tippen Sie die Wörter in dieser Reihenfolge ein, getrennt durch Leerzeichen. Die Listen werden
-        nach und nach länger. Wenn Sie ein Wort nicht mehr wissen, lassen Sie es aus.</p>
-        <p>Zuerst folgt ein Übungsdurchgang.</p>
+        <p>Danach geben Sie die Wörter in dieser Reihenfolge ein, und zwar einzeln: zuerst das erste Wort, dann
+        das zweite und so weiter. Bestätigen Sie jedes Wort mit der Eingabetaste. Wenn Sie ein Wort nicht mehr
+        wissen, lassen Sie das Feld leer.</p>
+        <p>Die Listen sind unterschiedlich lang. Zuerst folgen zwei Übungsdurchgänge.</p>
       </div>`,
     choices: ["Übung starten"],
     data: { aufgabe: "wordspan_intro" },
@@ -369,59 +370,64 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
       type: jsPsychHtmlKeyboardResponse,
       stimulus: '<p class="ws-wort">+</p>',
       choices: "NO_KEYS",
-      trial_duration: 800,
+      trial_duration: ws.FIXATION_MS,
       data: { aufgabe: "wordspan_fixation" },
     }];
-    liste.forEach((wort) => {
+    liste.forEach((wort, k) => {
       t.push({
         type: jsPsychHtmlKeyboardResponse, stimulus: `<p class="ws-wort">${wort}</p>`,
         choices: "NO_KEYS", trial_duration: ws.WORT_MS, data: { aufgabe: "wordspan_wort" },
       });
-      t.push({
+      if (k < liste.length - 1) t.push({
         type: jsPsychHtmlKeyboardResponse, stimulus: "", choices: "NO_KEYS",
         trial_duration: ws.PAUSE_MS, data: { aufgabe: "wordspan_pause" },
       });
     });
+    // Wiedergabe: ein Wort pro Bildschirm
+    liste.forEach((wort, k) => {
+      t.push({
+        type: jsPsychSurveyHtmlForm,
+        html: `<p>Wort <strong>${k + 1}</strong> von ${liste.length}:</p>
+               <p><input type="text" name="wort" size="30" autocomplete="off" autocorrect="off"
+                  autocapitalize="off" spellcheck="false"></p>`,
+        autofocus: "wort",
+        button_label: "Weiter",
+        data: { aufgabe: "wordspan_eingabe", uebung: uebung, durchgang: nr, position: k + 1, soll: wort },
+      });
+    });
     t.push({
-      type: jsPsychSurveyHtmlForm,
-      html: `<p>Bitte geben Sie die Wörter in der richtigen Reihenfolge ein:</p>
-             <p><input type="text" name="antwort" size="60" autocomplete="off" autocorrect="off" spellcheck="false"></p>`,
-      autofocus: "antwort",
-      button_label: "Weiter",
+      type: jsPsychCallFunction,
+      func: () => {
+        const eingaben = jsPsych.data.get().filter({ aufgabe: "wordspan_eingabe", durchgang: nr, uebung: uebung })
+          .values().map((d) => (d.response.wort || "").trim());
+        const richtig = liste.filter((w, k) => normalisieren(w) === normalisieren(eingaben[k] || "")).length;
+        return { eingabe: eingaben.join(" "), richtig_in_position: richtig, anteil_richtig: richtig / liste.length };
+      },
       data: { aufgabe: "wordspan", uebung: uebung, durchgang: nr, listenlaenge: liste.length, liste: liste.join(" ") },
       on_finish: (d) => {
-        const eingabe = (d.response.antwort || "").split(/\s+/).map(normalisieren).filter(Boolean);
-        d.richtig_in_position = liste.filter((w, k) => normalisieren(w) === eingabe[k]).length;
-        d.alles_richtig = d.richtig_in_position === liste.length && eingabe.length === liste.length;
+        Object.assign(d, d.value);
+        d.alles_richtig = d.richtig_in_position === liste.length;
       },
     });
     return { timeline: t };
   };
 
-  timeline.push(wsDurchgang(naechsteListe(2), true, 0));
+  WORDSPAN_LISTEN.uebung.forEach((liste, k) => timeline.push(wsDurchgang(liste, true, -(k + 1))));
   timeline.push({
     type: jsPsychHtmlButtonResponse,
     stimulus: '<div class="textseite"><p>Die Übung ist beendet. Jetzt beginnt die eigentliche Aufgabe.</p></div>',
     choices: ["Start"],
     data: { aufgabe: "wordspan_start" },
   });
-  // Abbruchregel: Sind alle Durchgänge einer Listenlänge falsch, endet die Aufgabe.
-  let nr = 1;
-  let abgebrochen = false;
-  ws.LISTENLAENGEN.forEach((laenge, li) => {
-    const vorherige = li > 0 ? ws.LISTENLAENGEN[li - 1] : null;
-    for (let r = 0; r < ws.DURCHGAENGE_PRO_LAENGE; r++) {
-      timeline.push({
-        ...wsDurchgang(naechsteListe(laenge), false, nr++),
-        conditional_function: () => {
-          if (!abgebrochen && r === 0 && vorherige !== null && ws.ABBRUCHREGEL) {
-            const vorher = jsPsych.data.get().filter({ aufgabe: "wordspan", uebung: false, listenlaenge: vorherige }).values();
-            if (vorher.length > 0 && vorher.every((d) => !d.alles_richtig)) abgebrochen = true;
-          }
-          return !abgebrochen;
-        },
-      });
-    }
+  WORDSPAN_LISTEN.test.forEach((liste, k) => timeline.push(wsDurchgang(liste, false, k + 1)));
+  timeline.push({
+    type: jsPsychCallFunction,
+    func: () => {
+      const t = jsPsych.data.get().filter({ aufgabe: "wordspan", uebung: false }).values();
+      return { ws_score: t.reduce((s, d) => s + d.anteil_richtig, 0) / t.length };
+    },
+    data: { aufgabe: "wordspan_auswertung" },
+    on_finish: (d) => Object.assign(d, d.value),
   });
 
   /* 6b. Offene Frage */

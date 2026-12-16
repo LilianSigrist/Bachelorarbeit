@@ -107,13 +107,11 @@ const CONFIG = {
   },
 
   // ---------------------------------------------------------------
-  // Word Span Task [[Parameter mit Berkowitz et al. (2022) abgleichen]]
+  // Word Span Task nach Berkowitz et al. (2022); Listen in js/wordspan_listen.js
   // ---------------------------------------------------------------
   WORDSPAN: {
-    LISTENLAENGEN: [3, 4, 5, 6, 7], // Anzahl Wörter pro Liste (Übung: 2 Wörter)
-    DURCHGAENGE_PRO_LAENGE: 2,
-    WORT_MS: 1000,   // Anzeigedauer pro Wort
-    PAUSE_MS: 250,   // leerer Bildschirm zwischen den Wörtern
-    ABBRUCHREGEL: true, // Ende, wenn alle Listen einer Länge falsch sind
+    FIXATION_MS: 1500, // Fixationspunkt zu Beginn jedes Durchgangs
+    WORT_MS: 1000,     // Anzeigedauer pro Wort
+    PAUSE_MS: 500,     // Intervall zwischen den Wörtern
   },
 };

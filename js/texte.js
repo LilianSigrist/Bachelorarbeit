@@ -285,19 +285,6 @@ TEXTE.sls_start = `
   <p class="hinweis">Drücken Sie die Leertaste, um zu beginnen.</p>
 </div>`;
 
-/* ---------------------------------------------------------------------
-   Word Span Task (Ethikantrag A2.7) – Wortmaterial
-   [[Wortmaterial nach Berkowitz et al. (2022) prüfen bzw. ersetzen.]]
-   Einsilbige bzw. kurze, häufige Nomen; jedes Wort kommt pro Person nur einmal vor.
-   --------------------------------------------------------------------- */
-TEXTE.wortpool = [
-  "Baum", "Haus", "Hund", "Buch", "Tisch", "Ball", "Glas", "Hut", "Fisch", "Stein",
-  "Brot", "Licht", "Schuh", "Turm", "Zug", "Boot", "Rad", "Bett", "Tür", "Mond",
-  "Wald", "Berg", "Topf", "Korb", "Kamm", "Ring", "Zaun", "Seil", "Bank", "Uhr",
-  "Kuh", "Maus", "Pilz", "Nuss", "Helm", "Tal", "Dach", "Hemd", "Sack", "Kran",
-  "Gurt", "Schal", "Teich", "Stuhl", "Frosch", "Zelt", "Brief", "Pferd", "Hahn", "Schiff",
-  "Wolf", "Blatt", "Kerze", "Löffel", "Gabel", "Tasche", "Vogel", "Kiste", "Lampe", "Birne",
-];
 
 /** Link zum externen Formular, auf Wunsch mit Teilnahme-ID (?r=…). */
 function formularLink(teilnahmeId) {

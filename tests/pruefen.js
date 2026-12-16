@@ -9,7 +9,7 @@ ctx.window.window = ctx.window;
 for (const n of ["jsPsychBrowserCheck", "jsPsychSurveyHtmlForm", "jsPsychSurveyMultiChoice", "jsPsychHtmlButtonResponse",
   "jsPsychSurveyLikert", "jsPsychHtmlKeyboardResponse", "jsPsychPipe", "jsPsychCallFunction"]) ctx[n] = { name: n };
 vm.createContext(ctx);
-const src = ["config.js", "anleitungen.js", "texte.js", "sls_saetze_beispiel.js", "experiment.js"]
+const src = ["config.js", "anleitungen.js", "texte.js", "sls_saetze_beispiel.js", "wordspan_listen.js", "experiment.js"]
   .map((f) => fs.readFileSync(path.join(__dirname, "..", "js", f), "utf8")).join("\n")
   .replace(/^const (\w+) =/gm, "var $1 =");
 vm.runInContext(src + "\nthis.CONFIG=CONFIG; this.ablaufErstellen=ablaufErstellen; this.TEXTE=TEXTE;", ctx);
@@ -73,7 +73,7 @@ function laufen(knoten) {
       const qs = ev(k.questions); d.response = {}; qs.forEach((q) => (d.response[q.name] = q.options[1]));
     } else if (t === "jsPsychSurveyHtmlForm") {
       d.response = k.data.aufgabe === "person" ? { alter: String(testAlter), geschlecht: "divers", wohnland: "anderes", wohnland_andere: " Italien ", muttersprache: "Deutsch" }
-        : k.data.aufgabe === "wordspan" ? { antwort: (k.data.listenlaenge >= falschAb ? "xx" : k.data.liste) } : {};
+        : k.data.aufgabe === "wordspan_eingabe" ? { wort: k.data.soll.toUpperCase().replace("Ä", "AE") } : {};
     } else if (t === "jsPsychHtmlButtonResponse") { if (k.data.aufgabe === "lesen") pruefe(k.on_load && k.data.min_lesezeit_s === 180, "Mindestlesezeit fehlt"); ev(k.stimulus); ev(k.trial_duration); d.response = 0; }
     else if (t === "jsPsychHtmlKeyboardResponse") { ev(k.stimulus); if (k.data.aufgabe === "sls" || k.data.aufgabe === "sls_uebung") { d.response = "v"; d.rt = 50000; } }
     else if (t === "jsPsychCallFunction") { d.value = k.func(); }
@@ -96,7 +96,8 @@ for (let g = 1; g <= 8; g++) {
   pruefe(CONFIG.SPIELE.every((sp, k) => proSpiel[sp] === CONFIG.YOUDEN[g][k]), `Gruppe ${g}: falsche Bedingungen`);
   pruefe(lesen.map((d) => d.position).join() === "1,2,3", `Gruppe ${g}: Positionen`);
   const ws = daten.filter((d) => d.aufgabe === "wordspan" && !d.uebung);
-  pruefe(ws.length === 10 && ws.every((d) => d.alles_richtig), `Gruppe ${g}: Word-Span-Auswertung (${ws.length})`);
+  pruefe(ws.length === 15 && ws.every((d) => d.anteil_richtig === 1), `Gruppe ${g}: Word-Span-Auswertung (${ws.length})`);
+  pruefe(daten.find((d) => d.aufgabe === "wordspan_auswertung").ws_score === 1, `Gruppe ${g}: ws_score`);
   pruefe(daten.some((d) => d.aufgabe === "brettspiel"), `Gruppe ${g}: Brettspielfragen fehlen`);
   const pers = daten.find((d) => d.aufgabe === "person");
   pruefe(pers && pers.alter === 25 && pers.wohnland === "Italien" && pers.muttersprache === "Deutsch" && abgebrochen === null, `Gruppe ${g}: Personenseite`);
@@ -128,10 +129,12 @@ laufen(ctx.ablaufErstellen(fake, 1, "test"));
 pruefe(abgebrochen && abgebrochen.includes("18 Jahren"), "Abbruch bei unter 18 fehlt");
 abgebrochen = null; testAlter = 25;
 
-// Abbruchregel: ab Länge 5 alles falsch -> Länge 3, 4, 5 bearbeitet, dann Ende
-falschAb = 5; daten.length = 0;
-laufen(ctx.ablaufErstellen(fake, 1, "test"));
-const wsA = daten.filter((d) => d.aufgabe === "wordspan" && !d.uebung).map((d) => d.listenlaenge).join();
-pruefe(wsA === "3,3,4,4,5,5", `Abbruchregel greift nicht richtig (${wsA})`);
+// Word-Span-Listen: 3 pro Länge 4–8, keine Wiederholungen
+const wl = ctx.WORDSPAN_LISTEN;
+const laengen = wl.test.map((l) => l.length).sort().join();
+pruefe(laengen === [4,4,4,5,5,5,6,6,6,7,7,7,8,8,8].join(), `Listenlängen falsch: ${laengen}`);
+const alleW = wl.uebung.flat().concat(wl.test.flat());
+pruefe(new Set(alleW).size === alleW.length, "Wörter kommen mehrfach vor");
+daten.length = 0;
 console.log(fehler ? `${fehler} Fehler` : "Alles in Ordnung: Youden-Square und Ablauf für alle 8 Gruppen geprüft.");
 process.exit(fehler ? 1 : 0);
