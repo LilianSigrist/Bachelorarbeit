@@ -315,11 +315,11 @@ TEXTE.abschluss = (teilnahmeId) => `
   die den Text unterstützen. Die Anleitungen, die Sie gelesen haben, unterschieden sich in diesen Merkmalen.</p>
   <p>Bei Fragen erreichen Sie uns unter ${CONFIG.KONTAKT_EMAIL}.</p>
   ${CONFIG.VERLOSUNG_URL
-    ? `<p><strong>Verlosung & VPN-Stunden:</strong> Hier können Sie an der Verlosung von ${CONFIG.VERLOSUNG_TEXT}
+    ? `<p><strong>Verlosung, VPN-Stunden & persönliche Ergebnisse:</strong> Hier können Sie an der Verlosung von ${CONFIG.VERLOSUNG_TEXT}
        teilnehmen und als ZHAW-Studierende Versuchspersonenstunden erhalten, auch beides zusammen. Ausserdem können
        Sie dort angeben, dass Sie Ihre persönlichen Ergebnisse per E-Mail erhalten möchten.${CONFIG.VERLOSUNG_ID_MITGEBEN
        ? " Nur dann wird Ihre E-Mail-Adresse mit Ihren Antworten verknüpft." : " Ihre Angaben dort sind nicht mit Ihren Antworten verknüpft."}</p>
-       <p><a class="jspsych-btn" href="${formularLink(teilnahmeId)}" target="_blank" rel="noopener">Zur Verlosung & zu den VPN-Stunden</a></p>`
+       <p><a class="jspsych-btn" href="${formularLink(teilnahmeId)}" target="_blank" rel="noopener">Verlosung, VPN-Stunden & persönliche Ergebnisse</a></p>`
     : `<p class="hinweis">[[Link zum Verlosungsformular in config.js bei VERLOSUNG_URL eintragen.]]</p>`}
   <p>Sie können dieses Fenster jetzt schliessen.</p>
   ${TEXTE.sls_referenz}
