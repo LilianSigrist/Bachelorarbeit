@@ -255,6 +255,7 @@ TEXTE.kommentar = `
    Lesefertigkeit SLS-Berlin: Sätze in js/sls_saetze_beispiel.js bzw. js/sls_saetze.js
    Ablauf nach Testbeschreibung (Lüdtke et al., 2019; SLS-Berlin.pdf der FU Berlin).
    [[Die Originalinstruktion ist nicht veröffentlicht; Text bei Erhalt des Tests abgleichen.]]
+   Abweichung vom Original: Die Dauer von 3 Minuten wird angekündigt (im Original nicht).
    --------------------------------------------------------------------- */
 TEXTE.sls_referenz = `<p class="referenz">Gedächtnisaufgabe: Word Span Task nach Berkowitz, M., Edelsbrunner, P., &amp; Stern, E. (2022). The relation between working memory and mathematics performance among students in math-intensive STEM programs. <em>Intelligence, 92</em>, 101649. https://doi.org/10.1016/j.intell.2022.101649<br>
 Leseaufgabe: SLS-Berlin. Lüdtke, J., Froehlich, E., Jacobs, A. M., &amp; Hutzler, F. (2019). The SLS-Berlin: Validation of a German computer-based screening test to measure reading proficiency in early and late adulthood. <em>Frontiers in Psychology, 10</em>, 1682. https://doi.org/10.3389/fpsyg.2019.01682</p>`;
@@ -274,14 +275,17 @@ TEXTE.sls_instruktion = () => `
   ${TEXTE.sls_tasten()}
   <p>Antworten Sie so schnell und so genau wie möglich. Vor jedem Satz erscheint kurz ein Kreuz in der Mitte des
   Bildschirms.</p>
-  <p>Zuerst folgen einige Übungssätze. Bei diesen erhalten Sie eine Rückmeldung.</p>
+  <p>Nach einigen Übungssätzen beginnt die eigentliche Aufgabe. Sie dauert <strong>3 Minuten</strong>; danach geht
+  es automatisch weiter. Es ist normal, dass man in dieser Zeit nicht alle Sätze schafft.</p>
+  <p>Bei den Übungssätzen erhalten Sie eine Rückmeldung.</p>
   <p class="hinweis">Drücken Sie die Leertaste, um mit der Übung zu beginnen.</p>
 </div>`;
 
 TEXTE.sls_start = `
 <div class="textseite">
   <h2>Die Übung ist beendet</h2>
-  <p>Jetzt beginnt die eigentliche Aufgabe. Ab jetzt erhalten Sie keine Rückmeldung mehr.</p>
+  <p>Jetzt beginnt die eigentliche Aufgabe. Sie dauert <strong>3 Minuten</strong>. Ab jetzt erhalten Sie keine
+  Rückmeldung mehr.</p>
   <p>Antworten Sie weiterhin so schnell und so genau wie möglich.</p>
   <p class="hinweis">Drücken Sie die Leertaste, um zu beginnen.</p>
 </div>`;
