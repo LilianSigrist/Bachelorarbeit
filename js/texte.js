@@ -59,14 +59,15 @@ TEXTE.einverstaendnis = () => `
   Spielanleitungen in Ihrem eigenen Tempo und beantworten jeweils Fragen zur Verständlichkeit, zur Anstrengung
   beim Lesen und zu den Regeln. Zum Schluss folgen eine kurze Lese- und eine Gedächtnisaufgabe.</p>
   <p>Die Teilnahme dauert ca. ${CONFIG.DAUER_MIN} Minuten. Zwischen den Anleitungen können Sie Pausen machen.
-  Es handelt sich nicht um einen Leistungstest, und Sie erhalten keine Rückmeldung zu Ihren persönlichen
-  Ergebnissen.</p>
+  Es handelt sich nicht um einen Leistungstest. Auf Wunsch erhalten Sie nach der Studie Ihre persönlichen
+  Ergebnisse per E-Mail (siehe unten).</p>
 
   <h3>Welche Rechte habe ich?</h3>
   <p>Sie können die Teilnahme jederzeit ohne Angabe von Gründen abbrechen, indem Sie das Browserfenster schliessen.
   Da die Studiendaten anonym erhoben werden, lassen sie sich nach Abschluss der Teilnahme nicht mehr Ihrer Person
-  zuordnen und deshalb nicht einzeln löschen. Ihre E-Mail-Adresse für die Verlosung können Sie jederzeit über die
-  Kontaktperson löschen lassen.</p>
+  zuordnen und deshalb nicht einzeln löschen. Das gilt nicht, wenn Sie Ihre persönlichen Ergebnisse anfordern: Dann
+  können Sie die Löschung Ihrer Studiendaten bei der Kontaktperson verlangen. Ihre E-Mail-Adresse und Ihren Namen
+  können Sie jederzeit über die Kontaktperson löschen lassen.</p>
 
   <h3>Gibt es eine Entschädigung?</h3>
   <p>Unter allen Teilnehmenden verlosen wir ${CONFIG.VERLOSUNG_TEXT}. Die Teilnahme an der Verlosung ist freiwillig
@@ -75,6 +76,8 @@ TEXTE.einverstaendnis = () => `
   die Gewinner:innen werden per E-Mail benachrichtigt.</p>
   <p>Studierende der ZHAW können zusätzlich zur Verlosung Versuchspersonenstunden erhalten. Dafür geben
   Sie im selben Formular Ihre E-Mail-Adresse und Ihren Namen an.</p>
+  <p>Im selben Formular können Sie ausserdem ankreuzen, dass Sie Ihre persönlichen Ergebnisse per E-Mail erhalten
+  möchten.</p>
 
   <h3>Welche Daten werden erhoben und wie werden sie verwendet?</h3>
   <p><strong>Studiendaten:</strong> Wir erheben anonym Ihr Alter, Ihr Geschlecht, Ihr Wohnland, Ihre
@@ -87,17 +90,19 @@ TEXTE.einverstaendnis = () => `
   <p>Die Ergebnisse werden in einer Bachelorarbeit und gegebenenfalls in einer wissenschaftlichen Fachzeitschrift
   veröffentlicht. Die anonymen Daten können zudem in einer Forschungsdatenbank zur Weiterverwendung
   veröffentlicht werden. Daten und Resultate werden nicht exklusiv mit Dritten geteilt.</p>
-  <p><strong>E-Mail-Adresse und Name (freiwillig):</strong> Für die Verlosung geben Sie Ihre E-Mail-Adresse an,
-  für die Versuchspersonenstunden zusätzlich Ihren Namen. Diese Angaben machen Sie in einem separaten Formular.
+  <p><strong>E-Mail-Adresse und Name (freiwillig):</strong> Für die Verlosung und für Ihre persönlichen Ergebnisse
+  geben Sie Ihre E-Mail-Adresse an, für die Versuchspersonenstunden zusätzlich Ihren Namen. Diese Angaben machen Sie
+  in einem separaten Formular.
   ${CONFIG.VERLOSUNG_ID_MITGEBEN
-    ? `Damit wir Ihre vollständige Teilnahme bestätigen können, übermittelt die Studie dem Formular Ihre zufällige
-       Teilnahme-ID. Ihre Angaben im Formular lassen sich dadurch technisch mit Ihren Studiendaten verbinden. Wir nutzen
-       die ID ausschliesslich, um die Teilnahme zu prüfen, und verknüpfen die Angaben nicht für die Auswertung.`
+    ? `Die Studie übermittelt dem Formular dafür Ihre zufällige Teilnahme-ID. Ihre E-Mail-Adresse wird
+       <strong>nur dann</strong> mit Ihren Studiendaten verknüpft, wenn Sie im Formular ankreuzen, dass Sie Ihre
+       persönlichen Ergebnisse erhalten möchten; die Verknüpfung dient ausschliesslich dem Versand dieser Ergebnisse.
+       Kreuzen Sie das nicht an, nutzen wir die ID nicht, und Ihre Studiendaten bleiben anonym.`
     : `Es ist technisch von der Studie getrennt, sodass Ihre Angaben nicht mit Ihren Studiendaten verknüpft werden
        können.`}
-  Wir verwenden die Angaben ausschliesslich für die Verlosung und die Vergabe der Versuchspersonenstunden, geben sie
-  nicht weiter und löschen sie, sobald die Gewinner:innen ermittelt und die Stunden vergeben sind. Zugriff hat nur die
-  Kontaktperson.</p>
+  Wir verwenden die Angaben ausschliesslich für die Verlosung, die Vergabe der Versuchspersonenstunden und den
+  Versand der persönlichen Ergebnisse, geben sie nicht weiter und löschen sie, sobald dies erledigt ist. Zugriff hat
+  nur die Kontaktperson.</p>
 
   <h3>Einverständniserklärung</h3>
   <p>Mit dem Aktivieren des Kontrollkästchens und dem Klick auf «Weiter» bestätigen Sie:</p>
@@ -311,7 +316,9 @@ TEXTE.abschluss = (teilnahmeId) => `
   <p>Bei Fragen erreichen Sie uns unter ${CONFIG.KONTAKT_EMAIL}.</p>
   ${CONFIG.VERLOSUNG_URL
     ? `<p><strong>Verlosung & VPN-Stunden:</strong> Hier können Sie an der Verlosung von ${CONFIG.VERLOSUNG_TEXT}
-       teilnehmen und als ZHAW-Studierende Versuchspersonenstunden erhalten, auch beides zusammen.${CONFIG.VERLOSUNG_ID_MITGEBEN ? "" : " Ihre Angaben dort sind nicht mit Ihren Antworten verknüpft."}</p>
+       teilnehmen und als ZHAW-Studierende Versuchspersonenstunden erhalten, auch beides zusammen. Ausserdem können
+       Sie dort angeben, dass Sie Ihre persönlichen Ergebnisse per E-Mail erhalten möchten.${CONFIG.VERLOSUNG_ID_MITGEBEN
+       ? " Nur dann wird Ihre E-Mail-Adresse mit Ihren Antworten verknüpft." : " Ihre Angaben dort sind nicht mit Ihren Antworten verknüpft."}</p>
        <p><a class="jspsych-btn" href="${formularLink(teilnahmeId)}" target="_blank" rel="noopener">Zur Verlosung & zu den VPN-Stunden</a></p>`
     : `<p class="hinweis">[[Link zum Verlosungsformular in config.js bei VERLOSUNG_URL eintragen.]]</p>`}
   <p>Sie können dieses Fenster jetzt schliessen.</p>

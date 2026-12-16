@@ -22,7 +22,7 @@ const CONFIG = {
   //   false = Formular ist NICHT mit den Studiendaten verknüpfbar (Stand Ethikantrag)
   //   true  = Formular erhält die ID; Studieninformation erwähnt die Verknüpfung
   //           automatisch. Vorher Ethikantrag 3.2 anpassen!
-  VERLOSUNG_ID_MITGEBEN: false,
+  VERLOSUNG_ID_MITGEBEN: true, // nötig für den Versand der persönlichen Ergebnisse
 
   // Ungefähre Dauer in Minuten (wird in der Studieninformation angezeigt)
   DAUER_MIN: "45–60",
