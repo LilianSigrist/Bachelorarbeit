@@ -70,3 +70,9 @@ body {
 
 /* Quellenangabe */
 .referenz { font-size: 0.75em; color: #777; margin-top: 3em; line-height: 1.4; }
+
+/* Word Span: Kästchen untereinander */
+.ws-felder { display: inline-block; text-align: left; margin: 0.5em auto 1em; }
+.ws-feld { margin: 0.35em 0; }
+.ws-feld label { display: inline-block; width: 2em; text-align: right; margin-right: 0.5em; color: #555; }
+.ws-feld input { font-size: 1.1em; padding: 4px 6px; }

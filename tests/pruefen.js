@@ -73,7 +73,7 @@ function laufen(knoten) {
       const qs = ev(k.questions); d.response = {}; qs.forEach((q) => (d.response[q.name] = q.options[1]));
     } else if (t === "jsPsychSurveyHtmlForm") {
       d.response = k.data.aufgabe === "person" ? { alter: String(testAlter), geschlecht: "divers", wohnland: "anderes", wohnland_andere: " Italien ", muttersprache: "Deutsch" }
-        : k.data.aufgabe === "wordspan" ? { antwort: " " + k.data.liste.toUpperCase().replace(/Ä/g, "AE") + " " } : {};
+        : k.data.aufgabe === "wordspan" ? Object.fromEntries(k.data.liste.split(" ").map((w, i) => [`w${i + 1}`, " " + w.toUpperCase().replace(/Ä/g, "AE")])) : {};
     } else if (t === "jsPsychHtmlButtonResponse") { if (k.data.aufgabe === "lesen") pruefe(k.on_load && k.data.min_lesezeit_s === 180, "Mindestlesezeit fehlt"); ev(k.stimulus); ev(k.trial_duration); d.response = 0; }
     else if (t === "jsPsychHtmlKeyboardResponse") { ev(k.stimulus); if (k.data.aufgabe === "sls" || k.data.aufgabe === "sls_uebung") { d.response = "v"; d.rt = 50000; } }
     else if (t === "jsPsychCallFunction") { d.value = k.func(); }
@@ -135,10 +135,10 @@ const laengen = wl.test.map((l) => l.length).sort().join();
 pruefe(laengen === [4,4,4,5,5,5,6,6,6,7,7,7,8,8,8].join(), `Listenlängen falsch: ${laengen}`);
 const alleW = wl.uebung.flat().concat(wl.test.flat());
 pruefe(new Set(alleW).size === alleW.length, "Wörter kommen mehrfach vor");
-// Teilweise richtig mit x als Platzhalter
+// Teilweise richtig mit leerem Kästchen
 { const tr = ctx.ablaufErstellen(fake, 1, "test"); const find = (n) => { for (const x of n) { if (x.timeline) { const r = find(x.timeline); if (r) return r; } else if (x.data && x.data.aufgabe === "wordspan" && !x.data.uebung) return x; } };
-  const k = find(tr); const w = k.data.liste.split(" "); const d = { response: { antwort: [w[0], "x", ...w.slice(2)].join("  ") } };
-  k.on_finish(d); pruefe(d.richtig_in_position === w.length - 1, "x-Platzhalter wird falsch gewertet"); }
+  const k = find(tr); const w = k.data.liste.split(" "); const d = { response: Object.fromEntries(w.map((x, i) => [`w${i + 1}`, i === 1 ? "" : x])) };
+  k.on_finish(d); pruefe(d.richtig_in_position === w.length - 1, "leeres Kästchen wird falsch gewertet"); }
 daten.length = 0;
 console.log(fehler ? `${fehler} Fehler` : "Alles in Ordnung: Youden-Square und Ablauf für alle 8 Gruppen geprüft.");
 process.exit(fehler ? 1 : 0);
