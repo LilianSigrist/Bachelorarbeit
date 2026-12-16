@@ -23,6 +23,21 @@ Jede Person liest alle drei Spiele, jedes in einer anderen Bedingung. Zuteilung 
 
 Die Bilder der Anleitungen heissen nach ihren Merkmalen (`anleitungen/<Nr>/VTI1_K0_B1_seite-1.jpg`) und werden den Bedingungen automatisch zugeordnet. In den Daten stehen `bedingung` (Nummer im Youden Square), `bedingung_antrag` (Nummer im Ethikantrag) und `version` (Merkmalscode).
 
+## Word Span Task: Referenzen
+
+Ablauf nach:
+Berkowitz, M., Edelsbrunner, P., & Stern, E. (2022). The relation between working memory and mathematics performance
+among students in math-intensive STEM programs. *Intelligence, 92*, 101649. https://doi.org/10.1016/j.intell.2022.101649
+
+Dort adaptiert von: Oberauer, K., Süß, H.-M., Wilhelm, O., & Wittmann, W. W. (2003). The multiple faces of working
+memory: Storage, processing, supervision, and coordination. *Intelligence, 31*(2), 167–193.
+
+Wertung (Partial-Credit Unit Scoring) nach: Conway, A. R., Kane, M. J., Bunting, M. F., Hambrick, D. Z., Wilhelm, O., &
+Engle, R. W. (2005). Working memory span tasks: A methodological review and user's guide. *Psychonomic Bulletin &
+Review, 12*(5), 769–786.
+
+Die Wörter selbst sind nicht veröffentlicht und wurden selbst gewählt (`js/wordspan_listen.js`).
+
 ## SLS-Berlin: Referenz
 
 Bei der Verwendung des Tests ist laut Manual immer folgende Referenz anzugeben (steht auch auf der Abschlussseite der Studie):

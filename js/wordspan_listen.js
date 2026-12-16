@@ -1,6 +1,15 @@
 /* =====================================================================
-   WORD SPAN TASK – Ablauf nach Berkowitz, Edelsbrunner & Stern (2022), Intelligence, 92, 101649
-   (adaptiert von Oberauer, Süß, Wilhelm & Wittmann, 2003):
+   WORD SPAN TASK – Ablauf nach:
+   Berkowitz, M., Edelsbrunner, P., & Stern, E. (2022). The relation between working memory
+   and mathematics performance among students in math-intensive STEM programs.
+   Intelligence, 92, 101649. https://doi.org/10.1016/j.intell.2022.101649
+   Dort adaptiert von: Oberauer, K., Süß, H.-M., Wilhelm, O., & Wittmann, W. W. (2003).
+   The multiple faces of working memory: Storage, processing, supervision, and coordination.
+   Intelligence, 31(2), 167–193.
+   Wertung nach: Conway, A. R., Kane, M. J., Bunting, M. F., Hambrick, D. Z., Wilhelm, O.,
+   & Engle, R. W. (2005). Working memory span tasks: A methodological review and user's
+   guide. Psychonomic Bulletin & Review, 12(5), 769–786.
+
    - vertraute deutsche Nomen mit 1–3 Silben
    - Fixationspunkt 1,5 s, jedes Wort 1 s, 500 ms Pause zwischen den Wörtern
    - Listenlängen 4–8, insgesamt 15 Durchgänge (3 pro Länge)
