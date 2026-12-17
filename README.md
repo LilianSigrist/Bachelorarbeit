@@ -9,7 +9,7 @@ Aufbau und Texte folgen dem Ethikantrag. Offene Stellen sind mit `[[doppelten ec
 1. Technische Prüfung (nur Computer/Laptop, Mindestgrösse des Fensters)
 2. Studieninformation und Einverständnis (Ethikantrag A1.3)
 3. Angaben zur Person (Alter, Geschlecht, Wohnland, Muttersprache; unter 18 Jahren: Abbruch ohne Speicherung) und drei Fragen zur Brettspielaffinität
-4. Drei Spielanleitungen. Nach jeder: Verständlichkeit (10 Items, zufällige Reihenfolge), Cognitive Load Questionnaire (14 Items, Krieglstein et al., 2023), Verständnisfragen
+4. Drei Spielanleitungen. Nach jeder: Verständlichkeit (10 Items, zufällige Reihenfolge), Cognitive Load Questionnaire (14 Items, Krieglstein et al., 2023), Verständnisfragen, Interesse am Spiel (1 Frage)
 5. Lesefertigkeit (SLS-Berlin, Originalsätze: 10 Übungssätze mit Rückmeldung, 77 Testsätze, Tasten C/V, Arial 20 pt; keine Zeitbegrenzung; ausgewertet werden 0–3 und 3–6 Min. reine Lesezeit, ohne Ankündigung)
 6. Arbeitsgedächtnis (Word Span Task nach Berkowitz et al., 2022: 2 Übungen, dann 15 Listen mit 4–8 Wörtern in fester Reihenfolge; Wörter je 1 s, 500 ms Pause; Wiedergabe in Kästchen untereinander auf einer Seite (Abweichung: im Original Wort für Wort nacheinander); Score = mittlerer Anteil korrekt)
 6b. Offene Frage «Möchten Sie uns noch etwas mitteilen?» (freiwillig)
@@ -107,6 +107,7 @@ Achtung: jsPsych speichert Skalenantworten ab 0. Auf der 5er-Skala ist «1» als
 | `rt`, `lesezeit_s` | Bearbeitungszeit in ms bzw. Lesezeit in Sekunden |
 | `response` | Antworten (bei Fragebögen als JSON mit Item-Namen; `_inv` = invertiertes Item, noch nicht umgepolt) |
 | `ak_name`, `ak_antwort`, `ak_bestanden` | Aufmerksamkeitscheck (je einer pro Spiel: Spiel 1 und 3 im CLQ, Spiel 2 in der Verständlichkeit) |
+| `spielinteresse` | «Wie gern würden Sie das Spiel … einmal in Wirklichkeit ausprobieren?» (0 = gar nicht gern … 4 = sehr gern), pro Spiel |
 | `kommentar` | Antwort auf die offene Frage am Schluss |
 | `vf_richtig`, `vf_anzahl` | richtig beantwortete Verständnisfragen |
 | `richtig`, `im_score_fenster` (sls) | Satz richtig beurteilt; innerhalb der ersten 3 Minuten reiner Lesezeit |

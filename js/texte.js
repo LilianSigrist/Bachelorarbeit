@@ -197,6 +197,8 @@ TEXTE.brettspiel = [
    --------------------------------------------------------------------- */
 TEXTE.skala5 = ["1<br>stimmt überhaupt nicht", "2", "3", "4", "5<br>stimmt genau"];
 
+TEXTE.skala_interesse = ["1<br>gar nicht gern", "2", "3", "4", "5<br>sehr gern"];
+
 TEXTE.verstaendlichkeit = [
   { name: "vs01", prompt: "Die Sätze der Spielanleitung waren leicht zu verstehen." },
   { name: "vs02", prompt: "Beim Lesen der Regeln hatte ich ein klares Bild der jeweiligen Spielsituationen vor Augen." },

@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.31";
+const STUDIEN_VERSION = "0.32";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -255,6 +255,19 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
         d.vf_richtig = fragen.filter((f, k) => d.response[`vf${k + 1}`] === f.korrekt).length;
         d.vf_anzahl = fragen.length;
       },
+    });
+
+    // Interesse, das Spiel auszuprobieren (0 = gar nicht gern … 4 = sehr gern)
+    timeline.push({
+      type: jsPsychSurveyLikert,
+      questions: [{
+        name: "spielinteresse",
+        prompt: `Wie gern würden Sie das Spiel «${info.spiel_titel}» einmal in Wirklichkeit ausprobieren?`,
+        labels: TEXTE.skala_interesse, required: true,
+      }],
+      button_label: "Weiter",
+      data: { ...info, aufgabe: "spielinteresse" },
+      on_finish: (d) => { d.spielinteresse = d.response.spielinteresse; },
     });
   });
 

@@ -103,6 +103,7 @@ for (let g = 1; g <= 8; g++) {
   const pers = daten.find((d) => d.aufgabe === "person");
   pruefe(pers && pers.alter === 25 && pers.wohnland === "Italien" && pers.muttersprache === "Deutsch" && abgebrochen === null, `Gruppe ${g}: Personenseite`);
   pruefe(daten.filter((d) => d.aufgabe === "cognitive_load").length === 3, `Gruppe ${g}: CLQ`);
+  pruefe(daten.filter((d) => d.aufgabe === "spielinteresse" && d.spielinteresse === 1).map((d) => d.spiel).join() === CONFIG.SPIELE.join(), `Gruppe ${g}: Spielinteresse`);
   const aks = daten.filter((d) => d.ak_name);
   pruefe(aks.map((d) => d.ak_name).join() === "ak1,ak2,ak3" && aks.every((d) => d.ak_bestanden), `Gruppe ${g}: Aufmerksamkeitschecks`);
   pruefe(aks[0]._fragen.length === 15 && aks[0]._fragen[7] === "ak1", `Gruppe ${g}: Position ak1`);
