@@ -18,7 +18,9 @@ TEXTE.willkommen = () => `
   <p>Dazu siehst du dir gleich drei Prototypen von Spielanleitungen an, die es so noch gar nicht gibt. Bitte lies sie
   aufmerksam durch. Nach jeder Anleitung fragen wir dich, wie verständlich und wie anstrengend du sie fandest, und
   stellen dir ein paar Fragen zu den Regeln. Zum Schluss folgen eine kurze Lese- und eine Gedächtnisaufgabe.
-  Insgesamt dauert das etwa ${CONFIG.DAUER_MIN} Minuten. Bitte nimm an einem Computer und an einem ruhigen Ort teil.</p>
+  Insgesamt dauert das etwa ${CONFIG.DAUER_MIN} Minuten.</p>
+  <p class="wichtig">Bitte nimm an einem Computer teil, an einem <strong>ruhigen Ort</strong>, an dem du
+  ungestört arbeiten kannst.</p>
   <p>Mit deiner Teilnahme hilfst du mir bei meiner Bachelorarbeit und unterstützt den wissenschaftlichen
   Erkenntnisgewinn!</p>
   <p>Als Dankeschön verlosen wir unter allen, die die Studie vollständig abschliessen, ${CONFIG.VERLOSUNG_TEXT}.
@@ -58,7 +60,8 @@ TEXTE.einverstaendnis = () => `
   <p>Zuerst beantworten Sie kurze Fragen zu Ihrer Person und Ihrer Brettspielerfahrung. Danach lesen Sie drei
   Spielanleitungen in Ihrem eigenen Tempo und beantworten jeweils Fragen zur Verständlichkeit, zur Anstrengung
   beim Lesen und zu den Regeln. Zum Schluss folgen eine kurze Lese- und eine Gedächtnisaufgabe.</p>
-  <p>Die Teilnahme dauert ca. ${CONFIG.DAUER_MIN} Minuten. Zwischen den Anleitungen können Sie Pausen machen.
+  <p>Die Teilnahme dauert ca. ${CONFIG.DAUER_MIN} Minuten. Bitte bearbeiten Sie die Studie an einem Computer und
+  an einem ruhigen Ort, an dem Sie ungestört sind. Zwischen den Anleitungen können Sie Pausen machen.
   Es handelt sich nicht um einen Leistungstest. Auf Wunsch erhalten Sie nach der Studie Ihre persönlichen
   Ergebnisse per E-Mail (siehe unten).</p>
 

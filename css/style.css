@@ -76,3 +76,6 @@ body {
 .ws-feld { margin: 0.35em 0; }
 .ws-feld label { display: inline-block; width: 2em; text-align: right; margin-right: 0.5em; color: #555; }
 .ws-feld input { font-size: 1.1em; padding: 4px 6px; }
+
+/* Hervorgehobener Hinweis */
+.wichtig { background: #eef3f7; border-left: 4px solid #2f5d7c; padding: 0.6em 0.9em; }
