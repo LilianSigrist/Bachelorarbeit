@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.28";
+const STUDIEN_VERSION = "0.29";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -129,6 +129,9 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
       ? "<p>Diese Studie ist nur an einem Computer oder Laptop möglich. Bitte öffnen Sie den Link an einem Computer.</p>"
       : "<p>Ihr Browserfenster ist leider zu klein für diese Studie. Bitte nehmen Sie an einem grösseren Bildschirm teil.</p>",
     window_resize_message: `<p>Ihr Browserfenster ist zu klein. Bitte vergrössern Sie es, bis diese Meldung verschwindet.</p>
+      <p><strong>Tipp:</strong> Oft genügt es, die Ansicht zu verkleinern (herauszuzoomen):
+      <strong>Ctrl</strong> und <strong>−</strong> (Windows) bzw. <strong>Cmd ⌘</strong> und <strong>−</strong> (Mac),
+      eventuell mehrmals.</p>
       <p>Mindestgrösse: <span id="browser-check-min-width"></span> × <span id="browser-check-min-height"></span> Pixel<br>
       Aktuell: <span id="browser-check-actual-width"></span> × <span id="browser-check-actual-height"></span> Pixel</p>`,
     resize_fail_button_text: "Ich kann das Fenster nicht vergrössern",
