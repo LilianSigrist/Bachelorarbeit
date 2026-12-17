@@ -79,8 +79,8 @@ const CONFIG = {
   // ---------------------------------------------------------------
   // Technische Mindestanforderungen (Ausschluss von Smartphones)
   // ---------------------------------------------------------------
-  MIN_BREITE: 1000,
-  MIN_HOEHE: 600,
+  MIN_BREITE: 900,
+  MIN_HOEHE: 500,
 
   // ---------------------------------------------------------------
   // Mindestlesezeit pro Anleitung in Sekunden: Der «Weiter»-Button ist
