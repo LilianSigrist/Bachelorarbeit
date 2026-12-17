@@ -10,7 +10,7 @@ Aufbau und Texte folgen dem Ethikantrag. Offene Stellen sind mit `[[doppelten ec
 2. Studieninformation und Einverständnis (Ethikantrag A1.3)
 3. Angaben zur Person (Alter, Geschlecht, Wohnland, Muttersprache; unter 18 Jahren: Abbruch ohne Speicherung) und drei Fragen zur Brettspielaffinität
 4. Drei Spielanleitungen. Nach jeder: Verständlichkeit (10 Items, zufällige Reihenfolge), Cognitive Load Questionnaire (14 Items, Krieglstein et al., 2023), Verständnisfragen
-5. Lesefertigkeit (SLS-Berlin, Originalsätze: 10 Übungssätze mit Rückmeldung, 77 Testsätze, Tasten C/V, Arial 20 pt; Score = richtige Sätze in 3 Min. reiner Lesezeit; Ende nach 3 Min. reiner Lesezeit)
+5. Lesefertigkeit (SLS-Berlin, Originalsätze: 10 Übungssätze mit Rückmeldung, 77 Testsätze, Tasten C/V, Arial 20 pt; keine Zeitbegrenzung; ausgewertet werden 0–3 und 3–6 Min. reine Lesezeit, ohne Ankündigung)
 6. Arbeitsgedächtnis (Word Span Task nach Berkowitz et al., 2022: 2 Übungen, dann 15 Listen mit 4–8 Wörtern in fester Reihenfolge; Wörter je 1 s, 500 ms Pause; Wiedergabe in Kästchen untereinander auf einer Seite (Abweichung: im Original Wort für Wort nacheinander); Score = mittlerer Anteil korrekt)
 6b. Offene Frage «Möchten Sie uns noch etwas mitteilen?» (freiwillig)
 7. Speichern der Daten, Abschlussseite mit Link zum separaten Verlosungsformular
@@ -110,6 +110,8 @@ Achtung: jsPsych speichert Skalenantworten ab 0. Auf der 5er-Skala ist «1» als
 | `kommentar` | Antwort auf die offene Frage am Schluss |
 | `vf_richtig`, `vf_anzahl` | richtig beantwortete Verständnisfragen |
 | `richtig`, `im_score_fenster` (sls) | Satz richtig beurteilt; innerhalb der ersten 3 Minuten reiner Lesezeit |
-| `sls_score` (Zeile `sls_auswertung`) | SLS-Berlin-Score; `sls_quelle = beispiel` heisst: nur Platzhaltersätze |
+| `sls_saetze_0_3`, `sls_richtig_0_3` (Zeile `sls_auswertung`) | SLS: bearbeitete bzw. richtig beurteilte Sätze in den ersten 3 Min. reiner Lesezeit (`sls_richtig_0_3` = Original-Score `sls_score`) |
+| `sls_saetze_3_6`, `sls_richtig_3_6` | dasselbe für 3:01–6:00 Min.; `NA`, wenn die Person vor 6 Min. fertig war |
+| `sls_quelle` | `original` = Originalsätze, `beispiel` = Platzhaltersätze |
 | `richtig_in_position`, `anteil_richtig` (wordspan) | Word-Span pro Durchgang; `uebung = true` bei der Übung |
 | `ws_score` (Zeile `wordspan_auswertung`) | Word-Span-Score: mittlerer Anteil korrekt wiedergegebener Wörter (Conway et al., 2005) |

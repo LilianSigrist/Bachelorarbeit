@@ -61,6 +61,7 @@ const fake = {
 };
 let falschAb = 99;
 let testAlter = 25;
+let slsRt = 50000;
 let abgebrochen = null;
 fake.abortExperiment = (m) => { abgebrochen = m; };
 const ev = (x) => (typeof x === "function" ? x() : x);
@@ -75,7 +76,7 @@ function laufen(knoten) {
       d.response = k.data.aufgabe === "person" ? { alter: String(testAlter), geschlecht: "divers", wohnland: "anderes", wohnland_andere: " Italien ", muttersprache: "Deutsch" }
         : k.data.aufgabe === "wordspan" ? Object.fromEntries(k.data.liste.split(" ").map((w, i) => [`w${i + 1}`, " " + w.toUpperCase().replace(/Ä/g, "AE")])) : {};
     } else if (t === "jsPsychHtmlButtonResponse") { if (k.data.aufgabe === "lesen") pruefe(k.on_load && k.data.min_lesezeit_s === 180, "Mindestlesezeit fehlt"); ev(k.stimulus); ev(k.trial_duration); d.response = 0; }
-    else if (t === "jsPsychHtmlKeyboardResponse") { ev(k.stimulus); if (k.data.aufgabe === "sls" || k.data.aufgabe === "sls_uebung") { d.response = "v"; d.rt = 50000; } }
+    else if (t === "jsPsychHtmlKeyboardResponse") { ev(k.stimulus); if (k.data.aufgabe === "sls" || k.data.aufgabe === "sls_uebung") { d.response = "v"; d.rt = slsRt; } }
     else if (t === "jsPsychCallFunction") { d.value = k.func(); }
     else if (t === "jsPsychSurveyLikert") {
       const qs = ev(k.questions); d.response = {};
@@ -109,13 +110,15 @@ for (let g = 1; g <= 8; g++) {
   pruefe(daten[0].aufgabe === "willkommen" && daten.some((d) => d.aufgabe === "kommentar"), `Gruppe ${g}: Begrüssung/Kommentar`);
   const woerter = daten.filter((d) => d.aufgabe === "wordspan").flatMap((d) => d.liste.split(" "));
   pruefe(new Set(woerter).size === woerter.length && !woerter.includes(""), `Gruppe ${g}: Wörter doppelt/zu wenige`);
-  pruefe(daten.filter((d) => d.aufgabe === "sls").length === 4, `Gruppe ${g}: SLS bricht nach 3 Min. ab`);
+  pruefe(daten.filter((d) => d.aufgabe === "sls").length === 77, `Gruppe ${g}: SLS ohne Zeitbegrenzung`);
   pruefe(daten.filter((d) => d.aufgabe === "sls_uebung").length === ctx.SLS.uebung.length, `Gruppe ${g}: SLS-Übung`);
   const slsA = daten.find((d) => d.aufgabe === "sls_auswertung");
   // je 50 s Lesezeit: Sätze 1–3 im 3-Min-Fenster; davon «richtig» (Taste V) korrekt bei Satz 1 -> Score 1
   const erw = ctx.SLS.test.slice(0, 3).filter((x) => x.korrekt).length;
-  // Version 3MIN, je 50 s: Sätze 1–4 bearbeitet (nach Satz 4 sind 200 s > 180 s erreicht), Sätze 1–3 im Fenster
-  pruefe(CONFIG.SLS.VERSION === "3MIN" && ctx.SLS.uebung.length === 10 && ctx.SLS.test.length === 77 && slsA && slsA.sls_score === erw && slsA.sls_falsch_im_fenster === 3 - erw && slsA.sls_bearbeitet === 4 && slsA.sls_items_3min === 3, `Gruppe ${g}: SLS-Score ${JSON.stringify(slsA)}`);
+  // je 50 s pro Satz: Fenster 1 = Sätze 1–3 (bis 150 s), Fenster 2 = Sätze 4–7 (200–350 s); Gesamt 3850 s > 360 s
+  const z = (von, bis) => ctx.SLS.test.slice(von, bis).filter((x) => x.korrekt).length;
+  pruefe(slsA && slsA.sls_saetze_0_3 === 3 && slsA.sls_richtig_0_3 === z(0, 3) && slsA.sls_saetze_3_6 === 4
+    && slsA.sls_richtig_3_6 === z(3, 7) && slsA.sls_bearbeitet === 77 && slsA.sls_score === slsA.sls_richtig_0_3, `Gruppe ${g}: SLS-Fenster ${JSON.stringify(slsA)}`);
   pruefe(daten.filter((d) => d.aufgabe === "verstaendnisfragen").every((d) => d.vf_anzahl === 2 && d.vf_richtig === ({ '11': 1, '17': 1, '19': 0 })[d.spiel]), `Gruppe ${g}: VF`);
 }
 // Reihenfolge wird gemischt
@@ -140,5 +143,10 @@ pruefe(new Set(alleW).size === alleW.length, "Wörter kommen mehrfach vor");
   const k = find(tr); const w = k.data.liste.split(" "); const d = { response: Object.fromEntries(w.map((x, i) => [`w${i + 1}`, i === 1 ? "" : x])) };
   k.on_finish(d); pruefe(d.richtig_in_position === w.length - 1, "leeres Kästchen wird falsch gewertet"); }
 daten.length = 0;
+// Schnelle Person: 77 Sätze à 4 s = 308 s < 360 s -> 2. Fenster NA
+slsRt = 4000; daten.length = 0; laufen(ctx.ablaufErstellen(fake, 1, "test"));
+{ const a = daten.find((d) => d.aufgabe === "sls_auswertung");
+  pruefe(a.sls_saetze_0_3 === 45 && a.sls_saetze_3_6 === "NA" && a.sls_richtig_3_6 === "NA", `NA-Regel: ${JSON.stringify(a)}`); }
+slsRt = 50000;
 console.log(fehler ? `${fehler} Fehler` : "Alles in Ordnung: Youden-Square und Ablauf für alle 8 Gruppen geprüft.");
 process.exit(fehler ? 1 : 0);

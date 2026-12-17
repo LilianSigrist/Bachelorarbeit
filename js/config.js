@@ -98,10 +98,9 @@ const CONFIG = {
     FIXATION_MS: 1500,      // Fixationskreuz vor jedem Satz
     HINWEIS_MS: 7000,       // Übung: nach 7 s «Bitte schneller antworten!» und nächster Satz
     FEEDBACK_MS: 1000,      // Übung: Dauer der Rückmeldung
-    SCORE_FENSTER_S: 180,   // Score = richtige Antworten in 3 Min. reiner Lesezeit
-    VERSION: "3MIN",        // «3MIN» = Ende, sobald 3 Min. reine Lesezeit erreicht sind (der angefangene
-                            //          Satz wird noch beantwortet); Score identisch mit dem Original
-                            // «L» = alle 77 Sätze (Original, ca. 7–10 Min.)
+    SCORE_FENSTER_S: 180,   // Zeitfenster: 0–3 Min. und 3–6 Min. reine Lesezeit (ohne Fixationskreuz)
+    VERSION: "L",           // «L» = alle 77 Sätze, keine Zeitbegrenzung (Original)
+                            // «3MIN» = Ende, sobald 3 Min. reine Lesezeit erreicht sind
                             // «S» = Ende 10 Min. nach dem ersten Testsatz (Original-Option)
     MAX_DAUER_MIN: 10,      // nur für Version «S»
   },

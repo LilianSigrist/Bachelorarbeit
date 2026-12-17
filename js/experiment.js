@@ -19,7 +19,7 @@
      index.html?test=1&gruppe=5   -> Sequenzgruppe 5 erzwingen
    ===================================================================== */
 
-const STUDIEN_VERSION = "0.27";
+const STUDIEN_VERSION = "0.28";
 const URL_PARAMS = new URLSearchParams(window.location.search);
 // Läuft die Studie auf JATOS? (jatos.js wird nur dort bereitgestellt)
 const AUF_JATOS = typeof jatos !== "undefined";
@@ -284,7 +284,10 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
       if (!uebung) {
         slsLesezeit += d.rt;
         d.lesezeit_kumuliert_ms = slsLesezeit;
-        d.im_score_fenster = slsLesezeit <= sls.SCORE_FENSTER_S * 1000;
+        const fenster = sls.SCORE_FENSTER_S * 1000;
+        d.im_score_fenster = slsLesezeit <= fenster;
+        // Zeitfenster, in dem der Satz beantwortet wurde: 1 = 0–3 Min., 2 = 3–6 Min., NA = später
+        d.zeitfenster = slsLesezeit <= fenster ? 1 : (slsLesezeit <= 2 * fenster ? 2 : "NA");
       }
     },
   });
@@ -335,11 +338,20 @@ function ablaufErstellen(jsPsych, gruppe, teilnahmeId) {
     type: jsPsychCallFunction,
     func: () => {
       const t = jsPsych.data.get().filter({ aufgabe: "sls" }).values();
+      const fenster = sls.SCORE_FENSTER_S * 1000;
+      const gesamt = t.length ? t[t.length - 1].lesezeit_kumuliert_ms : 0;
+      const f1 = t.filter((d) => d.zeitfenster === 1);
+      const f2 = t.filter((d) => d.zeitfenster === 2);
+      // 2. Fenster nur, wenn es vollständig gefüllt ist (mehr als 6 Min. reine Lesezeit), sonst NA
+      const f2voll = gesamt > 2 * fenster;
       return {
-        sls_score: t.filter((d) => d.im_score_fenster && d.richtig).length,
-        sls_falsch_im_fenster: t.filter((d) => d.im_score_fenster && !d.richtig).length,
+        sls_saetze_0_3: f1.length,
+        sls_richtig_0_3: f1.filter((d) => d.richtig).length,
+        sls_saetze_3_6: f2voll ? f2.length : "NA",
+        sls_richtig_3_6: f2voll ? f2.filter((d) => d.richtig).length : "NA",
+        sls_score: f1.filter((d) => d.richtig).length, // Original-Score (= sls_richtig_0_3)
         sls_bearbeitet: t.length,
-        sls_items_3min: t.filter((d) => d.im_score_fenster).length,
+        sls_lesezeit_gesamt_s: Math.round(gesamt / 100) / 10,
       };
     },
     data: { aufgabe: "sls_auswertung", sls_quelle: SLS.quelle, sls_quelle_uebung: SLS.quelle_uebung || SLS.quelle, sls_version: sls.VERSION },
