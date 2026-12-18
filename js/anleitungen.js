@@ -59,44 +59,55 @@ for (const [nr, spiel] of Object.entries(ANLEITUNGEN)) {
   VERSTAENDNISFRAGEN[nr] = platzhalterFragen(spiel.titel);
 }
 
-// Fragen aus dem Ethikantrag (2.2.2, Manipulationscheck)
-VERSTAENDNISFRAGEN["11"] = [
+// Verständnisfragen (Manipulationscheck), Stand 18.12.
+VERSTAENDNISFRAGEN["17"] = [
   {
-    frage: "Du nimmst die Karte auf Platz 4 der Samenreihe. Wie viel Wasser musst du dafür auf die Karten legen?",
-    optionen: ["0 Wasser", "1 Wasser", "3 Wasser", "4 Wasser"],
-    korrekt: "3 Wasser",
+    frage: "Die offene Nebelkarte zeigt «Spalte B». Was passiert?",
+    optionen: ["Alle Plättchen in Spalte B werden aufgedeckt.",
+               "Alle Plättchen in Spalte B werden wieder zu Nebel.",
+               "Spalte B kann in dieser Runde nicht betreten werden.",
+               "Alle, die auf Spalte B stehen, müssen einen Hinweis abgeben."],
+    korrekt: "Alle Plättchen in Spalte B werden wieder zu Nebel.",
   },
   {
-    frage: "Welche Pflanzen in deinem Garten bringen bei der Endwertung Punkte?",
-    optionen: ["Alle Pflanzen, auch Sämlinge", "Nur ausgewachsene Pflanzen", "Nur Pflanzen auf Sonnenfeldern",
-               "Nur Pflanzen, die zu einem Auftrag gehören"],
-    korrekt: "Nur ausgewachsene Pflanzen",
+    frage: "Wie viele Aktionen kostet es, einen Fall zu lösen?",
+    optionen: ["Keine", "1 Aktion", "2 Aktionen", "Alle 3 Aktionen des Zuges"],
+    korrekt: "Keine",
   },
 ];
 VERSTAENDNISFRAGEN["19"] = [
   {
     frage: "Was passiert, wenn du ein Kamel erwirbst?",
-    optionen: ["Die Waren am Stand kosten 1 Münze weniger.", "Du kannst in der Handelszeit einen Tausch mehr machen.",
-               "Dein Handkartenlimit erhöht sich um 1.", "Du darfst 2 Handelskarten ziehen."],
+    optionen: ["Die Waren am Stand kosten 1 Münze weniger.",
+               "Du kannst in der Handelszeit einen Tausch mehr machen.",
+               "Dein Handkartenlimit erhöht sich um 1.",
+               "Du darfst 2 Handkarten ziehen."],
     korrekt: "Dein Handkartenlimit erhöht sich um 1.",
   },
   {
     frage: "Was ist während der Handelszeit <strong>nicht</strong> erlaubt?",
-    optionen: ["Waren gegen Münzen tauschen", "Mehrere Geschäfte in einer Runde abschliessen",
-               "Über die eigenen Handkarten sprechen", "Die eigenen Handkarten zeigen"],
-    korrekt: "Die eigenen Handkarten zeigen",
+    optionen: ["Ein Tauschgeschäft, bei dem du Münzen gegen Waren tauschst.",
+               "Mehrere Geschäfte mit verschiedenen Mitspielenden abschliessen.",
+               "Über deine Warenkarten sprechen.",
+               "Deine Handkarten zeigen."],
+    korrekt: "Deine Handkarten zeigen.",
   },
 ];
-VERSTAENDNISFRAGEN["17"] = [
+VERSTAENDNISFRAGEN["11"] = [
   {
-    frage: "In deinem Notizbuch liegen bereits 6 Hinweise. Du lichtest ein Nebelplättchen. Was passiert?",
-    optionen: ["Du nimmst den Hinweis trotzdem und legst einen anderen zurück.", "Du darfst keinen weiteren Hinweis nehmen.",
-               "Du musst das gelichtete Plättchen wieder umdrehen.", "Du gibst den Hinweis einer anderen Person."],
-    korrekt: "Du darfst keinen weiteren Hinweis nehmen.",
+    frage: "Du nimmst in der Samenreihe die Samenkarte auf Platz 3. Was musst du dafür tun?",
+    optionen: ["Nichts, die Karte ist gratis.",
+               "Je 1 Wassermarker auf die zwei Samenkarten links davon legen.",
+               "3 Wassermarker in den Vorrat legen.",
+               "Für jede Karte links von der gewählten Karte 1 Wassermarker nehmen."],
+    korrekt: "Je 1 Wassermarker auf die zwei Samenkarten links davon legen.",
   },
   {
-    frage: "Wie viele Aktionen kostet es, einen Fall zu lösen?",
-    optionen: ["Keine", "1 Aktion", "2 Aktionen", "Alle 3 Aktionen eines Zuges"],
-    korrekt: "Keine",
+    frage: "Du wählst die Aktion «Brunnen». Was passiert?",
+    optionen: ["Du nimmst 1 Wassermarker aus dem Vorrat und darfst einen Sämling setzen.",
+               "Du nimmst 2 Wassermarker aus dem Vorrat und pflanzt in dieser Runde nichts.",
+               "Du nimmst 2 Wassermarker und darfst die Samenkarte ganz links aus der Samenreihe nehmen.",
+               "Du gibst 2 Wassermarker in den Vorrat ab."],
+    korrekt: "Du nimmst 2 Wassermarker aus dem Vorrat und pflanzt in dieser Runde nichts.",
   },
 ];

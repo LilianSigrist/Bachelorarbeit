@@ -120,7 +120,7 @@ for (let g = 1; g <= 8; g++) {
   const z = (von, bis) => ctx.SLS.test.slice(von, bis).filter((x) => x.korrekt).length;
   pruefe(slsA && slsA.sls_saetze_0_3 === 3 && slsA.sls_richtig_0_3 === z(0, 3) && slsA.sls_saetze_3_6 === 4
     && slsA.sls_richtig_3_6 === z(3, 7) && slsA.sls_bearbeitet === 77 && slsA.sls_score === slsA.sls_richtig_0_3, `Gruppe ${g}: SLS-Fenster ${JSON.stringify(slsA)}`);
-  pruefe(daten.filter((d) => d.aufgabe === "verstaendnisfragen").every((d) => d.vf_anzahl === 2 && d.vf_richtig === ({ '11': 1, '17': 1, '19': 0 })[d.spiel]), `Gruppe ${g}: VF`);
+  pruefe(daten.filter((d) => d.aufgabe === "verstaendnisfragen").every((d) => d.vf_anzahl === 2 && d.vf_richtig === ({ '11': 2, '17': 1, '19': 0 })[d.spiel]), `Gruppe ${g}: VF`);
 }
 // Reihenfolge wird gemischt
 const reihen = new Set();
